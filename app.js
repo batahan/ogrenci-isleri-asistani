@@ -41,3 +41,8 @@ byId("example").addEventListener("click",()=>{
   if(!byId("subject").value.trim()) byId("subject").value=byId("kind").value;
   editor.focus();
 });
+for(const [code,label] of Object.entries(languageNames)) byId("language").append(new Option(label,code));
+const suggestedLanguage=navigator.language.toLowerCase().split("-")[0];
+byId("language").value=Object.hasOwn(locales,suggestedLanguage)?suggestedLanguage:"tr";
+setLanguage(byId("language").value);
+byId("language").addEventListener("change",event=>setLanguage(event.target.value));

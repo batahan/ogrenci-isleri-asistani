@@ -19,3 +19,14 @@ test('formats draft with optional reference',()=>{
  assert.throws(()=>formatDraft({...input,body:' '}),TypeError);
 });
 test('workflow catalogue has distinct entries',()=>assert.equal(new Set(topics).size,21));
+test('locale dictionaries cover the interface',()=>{
+ const {locales,languageNames}=require('./i18n');
+ assert.deepEqual(Object.keys(locales),Object.keys(languageNames));
+ assert.equal(Object.keys(locales).length,12);
+ for(const [code,dict] of Object.entries(locales)) {
+  assert.equal(dict.length,32,code);
+  assert.ok(dict.every(text=>typeof text==='string'&&text.trim()),code);
+ }
+ const tags=[...require('node:fs').readFileSync('index.html','utf8').matchAll(/data-i18n="(\d+)"/g)].map(x=>+x[1]);
+ assert.equal(new Set(tags).size,32);
+});

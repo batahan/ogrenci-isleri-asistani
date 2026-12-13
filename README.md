@@ -40,3 +40,11 @@ Kontenjan sonucu gerçek XLSX biçiminde indirilebilir. Excel kurulumu hesaplama
 Windows paketindeki Ogrenci-Isleri-Asistani.exe, aynı klasördeki index.html dosyasını açar. ZIP'in tamamını çıkarın ve dosyaları birlikte tutun. Açık kaynak kodu windows-launcher.rs dosyasındadır.
 
 İşleme göre örnek metin düğmesi 21 ayrı yazışma örneği sunar. Köşeli parantezli alanları gerçek ve doğrulanmış bilgilerle değiştirin. Yazışma düzeninde [Resmî Yazışmalar Yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2020/06/20200610-8.pdf) ve kurumunuzun güncel uygulaması esas alınır.
+
+## Languages / Dil desteği
+
+Türkçe, English, 简体中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Русский, Bahasa Indonesia, اردو.
+
+The interface follows the browser language when supported. Use the language menu to change it. Arabic and Urdu use right-to-left layout. The official-letter examples, procedure names and institution links retain their Turkish wording for use in Türkiye.
+
+For contribution, support and security reporting, see CONTRIBUTING.md, SUPPORT.md and SECURITY.md.
