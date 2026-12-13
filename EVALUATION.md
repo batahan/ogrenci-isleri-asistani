@@ -1,33 +1,23 @@
-# Turkish writing assistant evaluation
+# Testing the app
 
-Run `node benchmark.js` and `node --test core.test.js` with Node.js 22 or newer. No packages, network access or private documents are required.
+Use Node.js 22 or later. No package installation is required.
 
-## What is measured
+| Command | What to check |
+| --- | --- |
+| `node --test core.test.js` | Quota rounding, saved drafts, 38 templates, closings, translations, exports and spelling rules |
+| `node benchmark.js` | Which templates appear first for 24 sample requests |
+| `node verify.js` | Files needed by the browser and Windows launcher |
 
-The ranking function indexes 38 public Turkish examples and short aliases. Turkish case folding, accent normalization and five-character prefixes allow approximate matches. Shared terms are weighted by inverse document frequency. Title matches receive additional weight and longer entries are normalized by the square root of their feature count. A low score can produce an empty result. Scores are ranking signals, not probabilities.
+The 24 prompts are development examples. They helped tune the search vocabulary, so they cannot predict accuracy on new requests. Add a new example when reporting a missed match. Use fictional data.
 
-| Local development set | First choice | Within three |
-| --- | ---: | ---: |
-| Initial run | 23/24 | 24/24 |
-| v0.6.0 after vocabulary adjustment | 24/24 | 24/24 |
+## Manual checks
 
-One query about an incorrect graduation program name in YÖKSİS initially ranked a graduation review first. We expanded the correction vocabulary and reran the same cases. These synthetic examples were used for tuning. The figures cannot establish performance on independent queries, field adoption or writing accuracy.
+1. Open the app in a browser set to English. It should start in Turkish. Switch to English and verify that the letter stays in Turkish.
+2. Select the first template. Check that the last sentence ends with “hususunda gereğini bilgilerinize arz ederim.” Save a draft, change the closing and reopen the saved file.
+3. Enter “Bir çok belge,ekte iletilmiştir. 31.02.2026 tarihinde incelenecektir.” with no attachments. Check the four warnings. Apply the spelling suggestion and undo it.
+4. Add programs with bases 40 and 41 at 15% rounded up. The total should be 13. Change 41 to 40 and check for 12 in the spreadsheet.
+5. Search for “yok” in official sources. Check for YÖK and YÖK Atlas.
 
-## Review limits
+## Limits
 
-- The 30 dictionary entries cover selected common errors. Inflected forms, proper names and unusual capitalizations may need manual review.
-- Spaces, repeated words, calendar dates, references, attachment mentions and duplicate closings are checked separately. The first 60 findings are shown. Fix or dismiss the underlying issues and review again.
-- Numbers with 11 digits and email-like text prompt a privacy reminder. Names, phone numbers and student numbers may go undetected. The reminder does not anonymize the document.
-- Formal authority, factual accuracy, the actual presence of files, deadlines and legal compliance require human review. Exports are drafts.
-
-## Independent pilot protocol
-
-Before tuning, freeze a release tag and collect new synthetic prompts from volunteers. Each volunteer records an intended workflow or “none” before seeing results. Report first-choice hits, top-three hits, false suggestions for unmatched prompts and the number of prompts. For writing checks use paired correct and erroneous sentences and report false positives separately. Publish only aggregate counts and independently authored synthetic regression cases. Never submit actual correspondence.
-
-## Manual regression
-
-1. In Turkish enter “Bir çok belge,ekte iletilmiştir. 31.02.2026 tarihinde incelenecektir.” in the body with an empty attachment list. Expect four findings. Apply “Birçok”, expect three, undo and expect four.
-2. Enter two programs with bases 40 and 41 at 15% rounded up. Expect 13. Edit the second base to 40. Expect 12 and two rows in the workbook.
-3. Search for “yok” in official sources. Expect YÖK and YÖK Atlas. Verify the empty state with an unrelated term.
-4. Save a synthetic unfinished letter as JSON. Reload and reopen it. Confirm that placeholders still block document export.
-5. Test right-to-left layout, mobile keyboard navigation, DOCX paragraphs and a multipage print preview before distribution.
+The checker uses a small dictionary and pattern matching. It shows up to 60 findings. Names, inflected words and ambiguous dates may need manual review. Privacy reminders cannot reliably detect personal information. Review all recipients and attachments before sending.

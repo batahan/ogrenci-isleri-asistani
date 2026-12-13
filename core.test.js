@@ -94,3 +94,21 @@ test('every template can be found and has no spelling replacements',()=>{
  });
 });
 test('release dependencies agree with launcher and manifest',()=>{require('./verify');});
+test('letter closing follows the selected workflow in exports',()=>{
+ const {closing,defaultEnding,parts}=require('./core');
+ const examples=require('./examples');
+ for(const [i,text] of examples.entries()){
+  const ending=closing[defaultEnding(i)];
+  const d={to:'Birim',subject:topics[i],body:text.replace(/\[[^\]]+\]/g,'örnek'),ending};
+  const txt=formatDraft(d);
+  assert.equal(txt,parts(d).map(p=>p[1]).join('\n\n'));
+  assert.ok(!txt.includes('—'));
+  if(ending!=='—')assert.ok(txt.endsWith(ending)||txt.endsWith(ending.toLocaleLowerCase('tr')),topics[i]);
+  if(i===0)assert.match(txt,/hususunda gereğini bilgilerinize arz ederim\.$/);
+ }
+});
+test('previous saved letters retain their chosen ending',()=>{
+ const {parseFile,fields}=require('./core');
+ const old={...Object.fromEntries(fields.map(k=>[k,''])),schema:1,kind:topics[0],ending:'Gereğini arz ederim.'};
+ assert.deepEqual(parseFile(JSON.stringify(old)),old);
+});

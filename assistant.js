@@ -4,7 +4,7 @@ const aliases={
   6:"davet katılım çağrı",9:"kurum içi bölüm değişikliği",10:"başka üniversiteden geçiş",
   11:"merkezi yerleştirme myp",16:"tecil",18:"yöksis obis program adı hatalı yanlış düzelt güncelle",
   21:"kaydımı dondur izin",22:"ders saydırma eşdeğerlik",25:"çap çift anadal",
-  27:"mazeret sınavına giremedim",28:"notuma itiraz puan hatası",
+  27:"mazeret sınavına giremedim",28:"notuma itiraz puan hatası",29:"dersler aynı saate denk geliyor saat çakışıyor",
   32:"eski şablon güncel format kontenjan tablosu yanlış yeniden gönder",
   33:"imzalı cevap yazısı ebys ilet",34:"eksik evrak tamamla öğrenci",
   35:"komisyon gündem ekleri üyelere gönder",36:"başvuru alındı takip",
@@ -90,7 +90,7 @@ function review(d){
   const m=re.exec(body);
   if(m)flag("body",m.index,m[0],reason,null,cat);
  }
- if(!d.attachments?.trim())warn(/(?<!\p{L})(ekte|ektedir|ekli|ekteki|ekinde|ekindeki)(?!\p{L})/iu,"Metinde ek belirtilmiş. Ek listesini doldurun ve asıl dosyayı gönderime ekleyin.");
+ if(!d.attachments?.trim())warn(/(?<!\p{L})(ekte|ektedir|ekli|ekteki|ekinde|ekindeki|ilişikte)(?!\p{L})/iu,"Yazıda ekten söz ediyorsunuz. Ekler alanına belgenin adını yazın. Gönderirken dosyayı da eklemeyi unutmayın.");
  if(!d.reference?.trim())warn(/(?:İlgi|ilgi) yazı/u,"Yazının tarih ve sayısını ilgi alanına ekleyin.");
  if(d.ending&&d.ending!=="—")warn(/(?:arz ederim|rica ederim|saygılarımızla|iyi çalışmalar dileriz|bilgilerinize sunarız)[.!]?\s*$/iu,"Metnin kendi kapanışı var. Kapanış menüsünden — seçebilir veya tekrarı kaldırabilirsiniz.","Kapanış");
  warn(/en kısa sürede|ivedilikle|bir an önce/iu,"Süre belirliyse doğrulanmış son tarihi ve iletim kanalını yazın.","Üslup");
@@ -103,5 +103,6 @@ function corrected(value,issue){
  return value.slice(0,at)+fix+value.slice(at+found.length);
 }
 if(typeof module!=="undefined")module.exports={review,corrected,buildIndex,spellings};
+
 
 

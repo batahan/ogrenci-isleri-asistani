@@ -1,5 +1,13 @@
-# Destek / Support
+# Help / Destek
 
-Kullanım hataları ve geliştirme önerileri için depo Issues bölümünü kullanın. Tarayıcı, uygulama sürümü ve sentetik örnekle yeniden üretim adımlarını ekleyin.
+**Uygulama açılmıyor.** ZIP’in tamamını aynı klasöre çıkarın. Klasördeki index.html dosyasını tarayıcınızda açın.
 
-Use the issue tracker for support. Include your browser, version and reproducible steps using synthetic data.
+**Word düğmesi pasif.** Muhatap, konu ve yazı metnini kontrol edin. Köşeli parantezli yerleri tamamlayın.
+
+**Excel düğmesi pasif.** En az bir program ekleyin. Açık bir satır varsa Güncelle veya İptal düğmesine basın.
+
+[Hata bildirimi / Report an issue](https://github.com/batahan/ogrenci-isleri-asistani/issues/new)
+
+Uygulama sürümünü, tarayıcıyı ve hatayı nasıl tekrarlayabileceğimizi yazın. Gerçek öğrenci bilgisi veya kurum belgesi paylaşmayın.
+
+Include your browser, app version and steps to reproduce the issue. Use fictional examples only.

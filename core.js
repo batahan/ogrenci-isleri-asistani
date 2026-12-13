@@ -10,7 +10,14 @@ function calculateQuota(base, rate, mode) {
 topics.push("Kayıt dondurma","Ders intibakı","Mezuniyet incelemesi","Diploma teslimi","Çift ana dal","Yan dal","Mazeret sınavı","Not itirazı","Ders çakışması","Öğrenci belgesi doğrulama","Akademik takvim duyurusu");
 
 topics.push("Kontenjan tablosunun yenilenmesi","İmzalı cevap yazısının iletimi","Eksik belge bildirimi","Komisyon gündemi ve eklerinin iletimi","Başvuru alındı bildirimi","Kayıt bilgilerinin teyidi");
-closing.push("İyi çalışmalar dileriz.","Bilgilerinize sunar, iyi çalışmalar dileriz.","Gereğini arz ederim.");
+closing.push("İyi çalışmalar dileriz.","Bilgilerinize sunar, iyi çalışmalar dileriz.","Gereğini arz ederim.","Gereğini bilgilerinize arz ederim.","Bilgilerinizi ve gereğini arz ederim.");
+function defaultEnding(i){
+ if(i===0)return 8;
+ if([8,14,17,24,31].includes(i))return 4;
+ if([3,33,36].includes(i))return 6;
+ if([32,34,35].includes(i))return 5;
+ return [4,6,9,10,13,15,18,19,20,21,22,23,25,26,27,28,29,37].includes(i)?9:0;
+}
 const fields=["institution","number","date","to","subject","reference","body","ending","signature","attachments","distribution"];
 function parts(d){
  const label=(title,s)=>s?.trim()?title+s.trim():"";
@@ -38,4 +45,4 @@ function parseFile(raw){
  }
  return d;
 }
-if(typeof module!=="undefined") module.exports={topics,calculateQuota,formatDraft,fields,parseFile,missing,parts};
+if(typeof module!=="undefined") module.exports={topics,closing,defaultEnding,calculateQuota,formatDraft,fields,parseFile,missing,parts};

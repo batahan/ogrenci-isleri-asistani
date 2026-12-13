@@ -53,7 +53,7 @@ function example(){
 }
 let current=0;
 $("kind").onchange=()=>{
- if((($("subject").value&&$("subject").value!==topics[current])||($("body").value&&$( "body").value!==draftExamples[current])||$("ending").selectedIndex!==defaultEnding(current))&&!confirm(t(40))){
+ if((($("subject").value&&$("subject").value!==topics[current])||($("body").value&&$("body").value!==draftExamples[current])||$("ending").selectedIndex!==defaultEnding(current))&&!confirm(t(40))){
    $("kind").selectedIndex=current;
  }else{current=$("kind").selectedIndex;example();}
  render();
@@ -61,7 +61,7 @@ $("kind").onchange=()=>{
 $("example").onclick=()=>{if((!$("body").value&&!$("subject").value)||confirm(t(40)))example();};
 $("clear").onclick=()=>{
  if(!confirm(t(40)))return;
- $("editor").reset();current=0;render();
+ $("editor").reset();current=0;$("ending").selectedIndex=defaultEnding(0);$("intent").value="";suggest();render();
 };
 $("editor").oninput=render;
 $("editor").onsubmit=e=>{
@@ -150,7 +150,7 @@ function table(){
  $("sum").textContent=t(37)+" · "+total();
  editMode(editing);
 }
-$( "quota").oninput=()=>{$("program").setCustomValidity("");estimate();};
+$("quota").oninput=()=>{$("program").setCustomValidity("");estimate();};
 $("quota").onsubmit=e=>{
  e.preventDefault();
  const r=estimate();
@@ -159,15 +159,9 @@ $("quota").onsubmit=e=>{
 };
 $("xlsx").onclick=()=>download("kontenjan.xlsx",createWorkbook([[36,20,21,22,37].map(t),...entries.map(rowData),[t(37),"","","",total()]]));
 $("language").onchange=()=>{setLanguage($("language").value);render();table();};
-const code=navigator.language.split("-")[0];
-$("language").value=Object.hasOwn(locales,code)?code:"tr";
 
-function defaultEnding(i){
- if([17,24,31].includes(i))return 4;
- if([3,33,36].includes(i))return 6;
- if([32,34,35].includes(i))return 5;
- return /hususunda$/.test(draftExamples[i])?7:0;
-}
+$("language").value="tr";
+
 const suggestTemplates=buildIndex(topics,draftExamples);
 function suggest(){
  const list=$("matches");
@@ -186,7 +180,7 @@ function suggest(){
  }
 }
 $("intent").oninput=suggest;
-$("suggest").onclick=suggest;
+
 let lastEdit=null;
 function renderReview(){
  const d=read(),issues=review(d);
@@ -194,9 +188,9 @@ function renderReview(){
  const labels={body:11,subject:9,to:8,reference:10,attachments:12,distribution:13,institution:5,signature:14};
  if(lastEdit&&JSON.stringify(d)!==lastEdit.after)lastEdit=null;
  $("undo").hidden=!lastEdit;
- $("auditTitle").textContent="Türkçe yazım ve içerik denetimi · "+(issues.length===60?"60+":issues.length);
+ $("auditTitle").textContent="Yazım ve içerik kontrolü · "+(issues.length===60?"60+":issues.length);
  list.replaceChildren();
- if(!issues.length)list.textContent="Tanımlı kurallarda uyarı yok. Bilgileri ve imza yetkisini ayrıca doğrulayın.";
+ if(!issues.length)list.textContent="Yazım denetiminde sorun bulunmadı. Göndermeden önce bilgileri ve imza yetkisini kontrol edin.";
  for(const issue of issues){
   const {key,at,found,reason,fix,category}=issue;
   const box=$(key);
@@ -227,4 +221,5 @@ $("undo").onclick=()=>{
  render();
 };
 example();estimate();$("language").onchange();
+
 

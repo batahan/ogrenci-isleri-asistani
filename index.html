@@ -7,13 +7,13 @@
 <script defer src="examples.js"></script><script defer src="i18n.js"></script><script defer src="assistant.js"></script><script defer src="app.js"></script>
 <header><div class="wrap bar">
 <svg width="42" height="42" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 14 20 5l17 9H3ZM5 31h30M2 35h36M8 17v11m8-11v11m8-11v11m8-11v11"/></svg>
-<div><h1 data-i18n="0"></h1><small data-i18n="2"></small></div>
+<div><h1 data-i18n="0"></h1><small data-i18n="2"></small> <small>· v0.1</small></div>
 <label class="push"><span data-i18n="1"></span> <select id="language"></select></label></div>
 <nav class="wrap"><button data-i18n="3" aria-pressed="true"></button><button data-i18n="19"></button><button data-i18n="28"></button></nav></header>
 <main class="wrap">
 <section>
 <div class="bar"><h2 data-i18n="3"></h2><button id="open" class="push" data-i18n="34"></button><input type="file" hidden id="file" accept=".json"><button id="save" data-i18n="33"></button></div>
-<div class="helper" lang="tr" dir="ltr"><label for="intent">Yazı yardımcısı <span> · Çevrimdışı şablon önerisi</span></label><div class="bar"><input type="search" id="intent" maxlength="400" autocomplete="off" placeholder="Örn. Eski kontenjan tablosunu güncel biçimde yeniden iste"><button id="suggest">Şablon öner</button></div><div id="matches" aria-live="polite"></div></div>
+<div class="helper" lang="tr" dir="ltr"><label for="intent">Yazı yardımcısı <span> · Ne yazmak istiyorsunuz?</span></label><div class="bar"><input type="search" id="intent" maxlength="400" autocomplete="off" placeholder="Fakülteden güncel kontenjan tablosunu iste"></div><div id="matches" aria-live="polite"></div></div>
 <div class="columns">
 <form id="editor" autocomplete="off" class="card">
 <div class="grid">
@@ -32,7 +32,7 @@
 <label><span data-i18n="13"></span><textarea rows="3" id="distribution" maxlength="50000"></textarea></label>
 <button class="primary full" data-i18n="17"></button></div>
 </form>
-<aside><div class="bar"><strong data-i18n="32"></strong><button class="push" id="download" data-i18n="18"></button><button id="print" data-i18n="35"></button><button class="primary" id="word">Word ↓</button></div>
+<aside><div class="bar"><strong data-i18n="32"></strong><button class="push" id="download" data-i18n="18"></button><button id="print" data-i18n="35"></button><button class="primary" id="word">Word (.docx)</button></div>
 <div id="status" role="status"></div>
 <details id="audit" open lang="tr" dir="ltr"><summary id="auditTitle">Türkçe yazım denetimi</summary><div id="report"></div><button id="undo" hidden>Son düzeltmeyi geri al</button></details>
 <article id="preview" dir="ltr" lang="tr"></article>

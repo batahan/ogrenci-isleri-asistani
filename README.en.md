@@ -1,16 +1,19 @@
-# Student Affairs Assistant
+# Using Öğrenci İşleri Asistanı
 
-[Download the Windows package](https://github.com/batahan/ogrenci-isleri-asistani/releases/latest) · [Türkçe](README.md)
+Extract the [Windows ZIP](https://github.com/batahan/ogrenci-isleri-asistani/releases/latest) before opening the launcher. On any system with a modern browser, open **index.html** from the extracted folder. The app starts in Turkish. Choose **English** from the **Dil** menu.
 
-Extract the entire archive and open index.html. The optional Windows x64 launcher opens the same page in your browser. No account or server is required.
+### Draft a letter
 
-Select one of 38 Turkish workflows, enter a recipient and replace bracketed prompts. Check the live preview, attachments, distribution and signature. Save incomplete letters as JSON and reopen them later. Export completed drafts as DOCX or TXT, or print to PDF. Drafts require institutional review before use.
+Select one of 38 workflows or type a short Turkish request. For example, “not itirazı” finds the grade appeal template. Replace the bracketed prompts and review the recipient, subject, closing and attachments. Choose **—** if you have already written a closing.
 
-For quotas, enter the program name, base, percentage and rounding rule. Add each calculation to the table and export all rows and the total as XLSX. Quota rows are separate from the JSON letter file.
+The checker flags common Turkish spelling mistakes, repeated words and possible missing attachments. Review suggestions individually. Export to DOCX or TXT, or choose a PDF destination in the print dialog.
 
-The interface supports 12 languages. Official terminology and letter content remain in Turkish. Data stays in memory until you download it. Saved files are unencrypted. Do not upload real student records to GitHub.
+### Calculate quotas
 
-The Turkish writing assistant ranks up to three templates offline. It flags spelling, punctuation, impossible dates, missing attachments and possible personal data. Select a suggestion to apply it or undo the last edit. It does not access email or call a cloud model. See [evaluation](EVALUATION.md) and [release checks](RELEASING.md).
+Enter the program, base, rate and rounding rule. Add one row per program. Edit a row to correct the inputs and export the table to Excel. Rates depend on the institution.
 
-Run `node --test core.test.js` with Node.js 22 or newer. See [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [support](SUPPORT.md).
+### Before closing
 
+Save the letter as JSON and the quota table as XLSX. The browser keeps no draft history. Downloads are unencrypted. Check the signature and attach the actual files in your institution’s document system.
+
+[Project home](README.md) · [Report a problem](SUPPORT.md)
