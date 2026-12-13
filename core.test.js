@@ -82,8 +82,8 @@ test('spacing preserves numeric decimals and checks repeated words',()=>{
  assert.equal(review({body:"Belge ve ve ekleri."})[0].category,"Tekrar");
  assert.equal(review({body:"Ekler,belgeler"})[0].fix,", ");
 });
-test('closing integrates with an unfinished request and flags duplicates',()=>{
- assert.match(formatDraft({to:'A',subject:'B',body:'İletilmesi hususunda',ending:'Gereğini arz ederim.'}),/hususunda gereğini arz ederim\.$/);
+test('closing starts on a new line and flags duplicates',()=>{
+ assert.match(formatDraft({to:'A',subject:'B',body:'İletilmesi hususunda',ending:'Gereğini arz ederim.'}),/hususunda\n    Gereğini arz ederim\.$/);
  assert.equal(review({body:'Bilgilerinize arz ederim.',ending:'Gereğini rica ederim.'})[0].category,'Kapanış');
 });
 test('every template can be found and has no spelling replacements',()=>{
@@ -101,14 +101,29 @@ test('letter closing follows the selected workflow in exports',()=>{
   const ending=closing[defaultEnding(i)];
   const d={to:'Birim',subject:topics[i],body:text.replace(/\[[^\]]+\]/g,'örnek'),ending};
   const txt=formatDraft(d);
-  assert.equal(txt,parts(d).map(p=>p[1]).join('\n\n'));
+  assert.equal(txt.replace(/\n    /g,'\n\n'),parts(d).map(p=>p[1]).join('\n\n'));
   assert.ok(!txt.includes('—'));
-  if(ending!=='—')assert.ok(txt.endsWith(ending)||txt.endsWith(ending.toLocaleLowerCase('tr')),topics[i]);
-  if(i===0)assert.match(txt,/hususunda gereğini bilgilerinize arz ederim\.$/);
+  if(ending!=='—')assert.ok(txt.endsWith('\n    '+ending),topics[i]);
+  if(i===0)assert.match(txt,/gerekmektedir\.\n    Gereğini bilgilerinize arz ederim\.$/);
  }
 });
 test('previous saved letters retain their chosen ending',()=>{
  const {parseFile,fields}=require('./core');
  const old={...Object.fromEntries(fields.map(k=>[k,''])),schema:1,kind:topics[0],ending:'Gereğini arz ederim.'};
  assert.deepEqual(parseFile(JSON.stringify(old)),old);
+});
+
+test('DOCX keeps an indented closing on the next line before the signature',async()=>{
+ const {parts}=require('./core');
+ const {createDocument}=require('./excel');
+ const ending='Gereğini bilgilerinize arz ederim.';
+ const d={to:'Fakülte',subject:'Çizelge',body:'İlk paragraf.\nSon satır.',ending,signature:'İmza'};
+ const xml=await createDocument(parts(d)).text();
+ const paragraphs=xml.match(/<w:p>.*?<\/w:p>/g);
+ const i=paragraphs.findIndex(p=>p.includes(ending));
+ assert.ok(i>0);
+ assert.match(paragraphs[i-1],/<w:keepNext\/><w:spacing w:after="0"\/>.*Son satır\./);
+ assert.match(paragraphs[i],/<w:ind w:firstLine="680"\/>/);
+ assert.match(paragraphs[i+1],/İmza/);
+ assert.equal(parts({...d,ending:'—'}).some(([style])=>style==='closing'),false);
 });

@@ -1,6 +1,6 @@
 "use strict";
 const draftExamples = [
-  "İlgi yazı uyarınca [konu] hakkında hazırlanan çizelge ekte gönderilmiştir.\n\nBiriminize ait bilgilerin kontrol edilerek [son tarih] tarihine kadar [iletim kanalı] üzerinden Başkanlığımıza bildirilmesi hususunda",
+  "İlgi yazı uyarınca [konu] hakkında hazırlanan çizelge ekte gönderilmiştir.\n\nBiriminize ait bilgilerin kontrol edilerek [son tarih] tarihine kadar [iletim kanalı] üzerinden Başkanlığımıza bildirilmesi gerekmektedir.",
   "[Tarih] tarihli ve [başvuru numarası] sayılı CİMER başvurusunda yer alan [talep] incelenmiştir. Üniversitemiz kayıtlarına göre [inceleme sonucu].\n\nBaşvuru sahibine iletilmek üzere",
   "İlgi yazınızla istenen [bilgi veya belge], [tarih] tarihli kayıtlar esas alınarak hazırlanmış ve ekte sunulmuştur.",
   "Sayın [ad soyad],\n\n[Konu] hakkındaki başvurunuzu inceledik. [Başvuru sonucu ve gerekçesi].\n\n[Öğrencinin izleyeceği adım ve iletişim bilgisi].",

@@ -21,11 +21,9 @@ function defaultEnding(i){
 const fields=["institution","number","date","to","subject","reference","body","ending","signature","attachments","distribution"];
 function parts(d){
  const label=(title,s)=>s?.trim()?title+s.trim():"";
- const join=/(?:hususunda|üzere|hakkında)$/u.test(d.body?.trim())&&/^(Bilgilerin|Gereğini)/u.test(d.ending);
- const body=join?d.body.trim()+" "+d.ending[0].toLocaleLowerCase("tr")+d.ending.slice(1):d.body;
  return [["center","TASLAK"],["center",d.institution],["right",label("Tarih: ",d.date?.split("-").reverse().join("."))],
  ["",label("Sayı: ",d.number)],["",label("Konu: ",d.subject)],["center",d.to],["",label("İlgi: ",d.reference)],
- ["justify",body],["justify",join||d.ending==="—"?"":d.ending],["right",d.signature],["",label("Ekler:\n",d.attachments)],["",label("Dağıtım:\n",d.distribution)]]
+ ["justify",d.body],["closing",d.ending==="—"?"":d.ending],["right",d.signature],["",label("Ekler:\n",d.attachments)],["",label("Dağıtım:\n",d.distribution)]]
  .filter(([,s])=>s?.trim()).map(([style,text])=>[style,text.trim()]);
 }
 function missing(d){
@@ -33,7 +31,7 @@ function missing(d){
 }
 function formatDraft(d){
  if(missing(d).length||!closing.includes(d.ending)) throw new TypeError("Eksik alan");
- return parts(d).map(([,s])=>s).join("\n\n");
+ return parts(d).map(([style,s],i)=>style==="closing"?"\n    "+s:(i?"\n\n":"")+s).join("");
 }
 function parseFile(raw){
  const d=JSON.parse(raw);
