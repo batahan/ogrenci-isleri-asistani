@@ -7,8 +7,9 @@ function calculateQuota(base, rate, mode) {
   if (Math.abs(rate * 100 - basisPoints) > 1e-7) throw new RangeError("Oran en fazla iki ondalık basamak içerebilir.");
   return Math[mode](base * basisPoints / 10000);
 }
-function formatDraft({to,subject,reference="",body,ending}) {
+function formatDraft({to,subject,reference="",body,ending,institution="",number="",date="",attachments="",distribution="",signature=""}) {
   if (![to,subject,body].every(v=>typeof v==="string" && v.trim()) || !closing.includes(ending)) throw new TypeError("Zorunlu taslak alanlarını doldurun.");
-  return ["TASLAK",to.trim(),"Konu: "+subject.trim(),reference.trim() && "İlgi: "+reference.trim(),body.trim(),ending].filter(Boolean).join("\n\n");
+  return ["TASLAK",institution.trim(),[number.trim() && "Sayı: "+number.trim(),date && "Tarih: "+date.split("-").reverse().join(".")].filter(Boolean).join("    "),to.trim(),"Konu: "+subject.trim(),reference.trim() && "İlgi: "+reference.trim(),body.trim(),ending,signature.trim(),attachments.trim() && "Ekler:\n"+attachments.trim(),distribution.trim() && "Dağıtım:\n"+distribution.trim()].filter(Boolean).join("\n\n");
 }
 if (typeof module !== "undefined") module.exports = {topics,calculateQuota,formatDraft};
+

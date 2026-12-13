@@ -15,7 +15,7 @@ Hayalî bir kurulun 40 kontenjan için belirlediği %15 oranı, yukarı yuvarlam
 
 ## Veri ve kapsam
 
-Girdiler sayfa belleğinde işlenir. Uygulama sunucuya veri yollamaz veya kalıcı tarayıcı deposu kullanmaz. Örneklerde ve hata bildirimlerinde gerçek öğrenci verisi kullanmayın. Resmî kaynak bölümü doğrudan bağlantı sağlar. Canlı tarama, otomatik mevzuat yorumu, DOCX/XLSX ve yapay zekâ entegrasyonu yol haritasındadır.
+Girdiler sayfa belleğinde işlenir. Uygulama sunucuya veri yollamaz veya kalıcı tarayıcı deposu kullanmaz. Örneklerde ve hata bildirimlerinde gerçek öğrenci verisi kullanmayın. Resmî kaynak bölümü doğrudan bağlantı sağlar. Canlı tarama, otomatik mevzuat yorumu, DOCX ve yapay zekâ entegrasyonu yol haritasındadır.
 
 ## Geliştirme
 
@@ -29,3 +29,12 @@ Raporlarda sorunun adımlarını, beklenen sonucu ve anonim örnek girdiyi ekley
 
 Kurumdan bağımsız şablonlar, dışa aktarma biçimleri ve kaynak bağlantılarının bakımı ilk önceliklerdir. Kullanım ölçütleri oluştuğunda indirilmeleri, katkıları ve saha geri bildirimlerini doğrulanabilir bağlantılarla kaydedin.
 
+
+
+## Resmî yazı ve Excel
+
+Kurum, birim, sayı, tarih, muhatap, konu, ilgi, imza, ek ve dağıtım alanlarıyla taslak hazırlayın. Kapanışı muhatap ve dağıtım hiyerarşisine göre seçin. Taslak EBYS üzerinden imzalanıp gönderilmeden önce kurumun yazışma kurallarına göre incelenmelidir.
+
+Kontenjan sonucu gerçek XLSX biçiminde indirilebilir. Excel kurulumu hesaplama veya dosya oluşturma için gerekmez.
+
+Windows paketindeki Ogrenci-Isleri-Asistani.exe, aynı klasördeki index.html dosyasını açar. ZIP'in tamamını çıkarın ve dosyaları birlikte tutun. Açık kaynak kodu windows-launcher.rs dosyasındadır.
