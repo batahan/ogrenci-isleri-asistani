@@ -18,6 +18,11 @@ function createWorkbook(rows) {
     "xl/_rels/workbook.xml.rels": `<Relationships xmlns="${rel}"><Relationship Id="rId1" Type="${office}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,
     "xl/worksheets/sheet1.xml": `<worksheet xmlns="${ss}"><sheetData>${sheet}</sheetData></worksheet>`
   };
+  return officeZip(files,"spreadsheetml.sheet");
+}
+
+function officeZip(files, type) {
+  const encoder = new TextEncoder();
   const local = [], central = [];
   let offset=0, directorySize=0;
   function header(length, fields) {
@@ -37,6 +42,21 @@ function createWorkbook(rows) {
     directorySize+=record.length+name.length;
   }
   const count=Object.keys(files).length;
-  return new Blob([...local,...central,header(22,[[0,0x06054b50],[8,count,2],[10,count,2],[12,directorySize],[16,offset]])],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  return new Blob([...local,...central,header(22,[[0,0x06054b50],[8,count,2],[10,count,2],[12,directorySize],[16,offset]])],{type:"application/vnd.openxmlformats-officedocument."+type});
 }
-if(typeof module!=="undefined") module.exports={createWorkbook};
+if(typeof module!=="undefined") module.exports={createWorkbook,createDocument};
+
+function createDocument(parts) {
+  const rel="http://schemas.openxmlformats.org/package/2006/relationships";
+  const office="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const escape=s=>s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+  const paragraphs=parts.map(([style,text])=>{
+    const align={center:"center",right:"right",justify:"both"}[style]||"left";
+    return text.split("\n").map(line=>`<w:p><w:pPr><w:spacing w:after="160"/>${style==="justify"?'<w:ind w:firstLine="680"/>':""}<w:jc w:val="${align}"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>${style==="center"?"<w:b/>":""}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escape(line)}</w:t></w:r></w:p>`).join("");
+  }).join("");
+  return officeZip({
+    "[Content_Types].xml":'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+    "_rels/.rels":`<Relationships xmlns="${rel}"><Relationship Id="rId1" Type="${office}/officeDocument" Target="word/document.xml"/></Relationships>`,
+    "word/document.xml":`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>`
+  },"wordprocessingml.document");
+}

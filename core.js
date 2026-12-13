@@ -1,15 +1,33 @@
 "use strict";
 const topics = ["Dağıtımlı üst yazı","CİMER cevap taslağı","YÖK veya ÖSYM cevap yazısı","Öğrenci e-postası","Bilgi ve belge talebi","Görev ve çalışma belgesi","Komisyon toplantı daveti","Toplantı gündemi","Toplantı karar taslağı","Kurum içi yatay geçiş","Kurumlararası yatay geçiş","Ek Madde 1 incelemesi","Öğrenci affı","Özel öğrencilik","Uluslararası öğrenci işlemleri","Hazırlık ve muafiyet","Askerlik erteleme","Staj duyurusu","YÖKSİS veya OBİS düzeltme talebi","Kurum onay rolü talebi","Öğretim programı güncellemesi"];
-const closing = ["Bilgilerinize arz ederim.","Gereğini rica ederim.","Bilgilerinizi ve gereğini arz ve rica ederim."];
+const closing = ["Bilgilerinize arz ederim.","Gereğini rica ederim.","Bilgilerinizi ve gereğini arz ve rica ederim.","Saygılarımızla.","—"];
 function calculateQuota(base, rate, mode) {
   if (!Number.isInteger(base) || base < 0 || base > 1000000 || !Number.isFinite(rate) || rate < 0 || rate > 100 || !["ceil","round","floor"].includes(mode)) throw new RangeError("Geçersiz kontenjan girdisi.");
   const basisPoints = Math.round(rate * 100);
   if (Math.abs(rate * 100 - basisPoints) > 1e-7) throw new RangeError("Oran en fazla iki ondalık basamak içerebilir.");
   return Math[mode](base * basisPoints / 10000);
 }
-function formatDraft({to,subject,reference="",body,ending,institution="",number="",date="",attachments="",distribution="",signature=""}) {
-  if (![to,subject,body].every(v=>typeof v==="string" && v.trim()) || !closing.includes(ending)) throw new TypeError("Zorunlu taslak alanlarını doldurun.");
-  return ["TASLAK",institution.trim(),[number.trim() && "Sayı: "+number.trim(),date && "Tarih: "+date.split("-").reverse().join(".")].filter(Boolean).join("    "),to.trim(),"Konu: "+subject.trim(),reference.trim() && "İlgi: "+reference.trim(),body.trim(),ending,signature.trim(),attachments.trim() && "Ekler:\n"+attachments.trim(),distribution.trim() && "Dağıtım:\n"+distribution.trim()].filter(Boolean).join("\n\n");
-}
-if (typeof module !== "undefined") module.exports = {topics,calculateQuota,formatDraft};
+topics.push("Kayıt dondurma","Ders intibakı","Mezuniyet incelemesi","Diploma teslimi","Çift ana dal","Yan dal","Mazeret sınavı","Not itirazı","Ders çakışması","Öğrenci belgesi doğrulama","Akademik takvim duyurusu");
 
+const fields=["institution","number","date","to","subject","reference","body","ending","signature","attachments","distribution"];
+function parts(d){
+ const label=(title,s)=>s?.trim()?title+s.trim():"";
+ return [["center","TASLAK"],["center",d.institution],["right",label("Tarih: ",d.date?.split("-").reverse().join("."))],
+ ["",label("Sayı: ",d.number)],["",label("Konu: ",d.subject)],["center",d.to],["",label("İlgi: ",d.reference)],
+ ["justify",d.body],["justify",d.ending==="—"?"":d.ending],["right",d.signature],["",label("Ekler:\n",d.attachments)],["",label("Dağıtım:\n",d.distribution)]]
+ .filter(([,s])=>s?.trim()).map(([style,text])=>[style,text.trim()]);
+}
+function missing(d){
+ return [...new Set([...["to","subject","body"].filter(k=>!d[k]?.trim()),...parts(d).flatMap(([,s])=>s.match(/\[[^\]\n]*\]/g)||[])])];
+}
+function formatDraft(d){
+ if(missing(d).length||!closing.includes(d.ending)) throw new TypeError("Eksik alan");
+ return parts(d).map(([,s])=>s).join("\n\n");
+}
+function parseFile(raw){
+ const d=JSON.parse(raw);
+ if(d?.schema!==1||!topics.includes(d.kind)||!closing.includes(d.ending)||fields.some(k=>typeof d[k]!=="string"||d[k].length>50000)||
+ (d.date&&!/^\d{4}-\d\d-\d\d$/.test(d.date))) throw new TypeError("Geçersiz dosya");
+ return d;
+}
+if(typeof module!=="undefined") module.exports={topics,calculateQuota,formatDraft,fields,parseFile,missing,parts};

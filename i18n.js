@@ -419,3 +419,18 @@ function setLanguage(code) {
 }
 if(typeof module!=="undefined") module.exports={locales,languageNames};
 
+const extraLabels={
+tr:"Önizleme|Taslağı kaydet|Dosya aç|Yazdır / PDF|Program|Toplam|Eksik alanlar|Temizle|Mevcut yazı değiştirilsin mi?|Geçersiz dosya|Alanlar tamamlandı|Sil",
+en:"Preview|Save draft|Open file|Print / PDF|Program|Total|Missing fields|Clear|Replace current draft?|Invalid file|Fields complete|Remove",
+zh:"预览|保存草稿|打开文件|打印 / PDF|专业|合计|缺失字段|清空|替换当前草稿？|文件无效|已填完|删除",
+hi:"पूर्वावलोकन|मसौदा सहेजें|फ़ाइल खोलें|प्रिंट / PDF|पाठ्यक्रम|कुल|अधूरे फ़ील्ड|साफ़ करें|मौजूदा मसौदा बदलें?|अमान्य फ़ाइल|फ़ील्ड पूरे हैं|हटाएँ",
+es:"Vista previa|Guardar borrador|Abrir archivo|Imprimir / PDF|Programa|Total|Campos pendientes|Limpiar|¿Reemplazar el borrador?|Archivo no válido|Campos completos|Eliminar",
+ar:"معاينة|حفظ المسودة|فتح ملف|طباعة / PDF|البرنامج|المجموع|حقول ناقصة|مسح|استبدال المسودة؟|ملف غير صالح|الحقول مكتملة|حذف",
+fr:"Aperçu|Enregistrer le brouillon|Ouvrir|Imprimer / PDF|Programme|Total|Champs manquants|Effacer|Remplacer le brouillon ?|Fichier non valide|Champs remplis|Supprimer",
+bn:"প্রাকদর্শন|খসড়া সংরক্ষণ|ফাইল খুলুন|প্রিন্ট / PDF|প্রোগ্রাম|মোট|অসম্পূর্ণ ঘর|মুছুন|খসড়া বদলাবেন?|অবৈধ ফাইল|ঘর পূর্ণ হয়েছে|সরান",
+pt:"Prévia|Salvar rascunho|Abrir arquivo|Imprimir / PDF|Programa|Total|Campos pendentes|Limpar|Substituir o rascunho?|Arquivo inválido|Campos completos|Remover",
+ru:"Просмотр|Сохранить черновик|Открыть файл|Печать / PDF|Программа|Всего|Пустые поля|Очистить|Заменить черновик?|Неверный файл|Поля заполнены|Удалить",
+id:"Pratinjau|Simpan draf|Buka berkas|Cetak / PDF|Program|Total|Kolom kosong|Bersihkan|Ganti draf saat ini?|Berkas tidak valid|Kolom lengkap|Hapus",
+ur:"پیش منظر|مسودہ محفوظ کریں|فائل کھولیں|پرنٹ / PDF|پروگرام|کل|نامکمل خانے|صاف کریں|مسودہ تبدیل کریں؟|غلط فائل|خانے مکمل ہیں|حذف کریں"
+};
+for(const [code,text] of Object.entries(extraLabels)) locales[code].push(...text.split("|"));

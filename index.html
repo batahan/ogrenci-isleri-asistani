@@ -1,5 +1,51 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><span data-i18n="0">Öğrenci İşleri Asistanı</span></title><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="excel.js"></script><script defer src="examples.js"></script><script defer src="i18n.js"></script><script defer src="app.js"></script><header><h1><span data-i18n="0">Öğrenci İşleri Asistanı</span></h1><p data-i18n="2">Üniversite personeli için çevrimdışı taslak ve kontenjan araçları</p><label><span data-i18n="1">Dil</span><select id="language"></select></label></header><main><p class="scope" data-i18n="29"></p><section><h2><span data-i18n="3">Resmî yazı taslağı</span></h2><form id="draft"><label><span data-i18n="4">İşlem</span><select id="kind"></select></label><label><span data-i18n="5">Kurum ve birim</span><input id="institution" maxlength="200"></label><label><span data-i18n="6">Sayı</span><input id="number" maxlength="80"></label><label><span data-i18n="7">Tarih</span><input id="date" type="date"></label><label><span data-i18n="8">Muhatap</span><input id="to" required maxlength="200"></label><label><span data-i18n="9">Konu</span><input id="subject" required maxlength="180"></label><label><span data-i18n="10">İlgi veya dayanak</span><input id="reference" maxlength="300"></label><label><span data-i18n="11">Doğrulanmış bilgiler ve talep</span><textarea id="body" required rows="5" maxlength="8000"></textarea></label><label><span data-i18n="12">Ekler</span><textarea id="attachments" rows="2"></textarea></label><label><span data-i18n="13">Dağıtım</span><textarea id="distribution" rows="2"></textarea></label><label><span data-i18n="14">İmzalayan ve unvan</span><input id="signature" maxlength="200"></label><label><span data-i18n="15">Kapanış</span><select id="ending"><option>Bilgilerinize arz ederim.</option><option>Gereğini rica ederim.</option><option>Bilgilerinizi ve gereğini arz ve rica ederim.</option></select></label><button type="button" id="example"><span data-i18n="16">Türkçe örnek ekle</span></button> <button><span data-i18n="17">Taslağı hazırla</span></button><button type="button" id="download" disabled><span data-i18n="18">TXT indir</span></button></form><pre id="preview" aria-live="polite"></pre></section><section><h2><span data-i18n="19">Kontenjan hesabı</span></h2><form id="quota"><label><span data-i18n="20">Esas kontenjan</span><input id="base" type="number" min="0" max="1000000" value="40" required></label><label><span data-i18n="21">Oran (%)</span><input id="rate" type="number" min="0" max="100" step=".01" value="15" required></label><label><span data-i18n="22">Yuvarlama</span><select id="round"><option value="ceil" data-i18n="23">Üste</option><option value="round" data-i18n="24">En yakına</option><option value="floor" data-i18n="25">Alta</option></select></label><button><span data-i18n="26">Hesapla</span></button> <button id="xlsx" type="button"><span data-i18n="27">Excel indir</span></button> <output id="total" aria-live="polite">6</output></form><p data-i18n="30">Oranı ve yuvarlama yöntemini ilgili kurum kararı üzerinden doğrulayın.</p></section><section><h2><span data-i18n="28">Resmî kaynaklar</span></h2><ul><li><a href="https://www.yok.gov.tr/">YÖK</a></li><li><a href="https://www.osym.gov.tr/">ÖSYM</a></li><li><a href="https://www.resmigazete.gov.tr/">Resmî Gazete</a></li><li><a href="https://www.mevzuat.gov.tr/">Mevzuat Bilgi Sistemi</a></li></ul><p data-i18n="31">Kaynaklar tarayıcıda açılır. Tarih ve güncellik kontrolünü ilgili sayfada yapın.</p></section></main></html>
-
-
-
-
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Öğrenci İşleri Asistanı</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script><script defer src="excel.js"></script>
+<script defer src="examples.js"></script><script defer src="i18n.js"></script><script defer src="app.js"></script>
+<header><div class="wrap bar">
+<svg width="42" height="42" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 14 20 5l17 9H3ZM5 31h30M2 35h36M8 17v11m8-11v11m8-11v11m8-11v11"/></svg>
+<div><h1 data-i18n="0"></h1><small data-i18n="2"></small></div>
+<label class="push"><span data-i18n="1"></span> <select id="language"></select></label></div>
+<nav class="wrap"><button data-i18n="3" aria-pressed="true"></button><button data-i18n="19"></button><button data-i18n="28"></button></nav></header>
+<main class="wrap">
+<section>
+<div class="bar"><h2 data-i18n="3"></h2><button id="open" class="push" data-i18n="34"></button><input type="file" hidden id="file" accept=".json"><button id="save" data-i18n="33"></button></div>
+<div class="columns">
+<form id="editor" autocomplete="off" class="card">
+<div class="grid">
+<label class="full"><span data-i18n="4"></span><select id="kind"></select></label>
+<button type="button" id="example" data-i18n="16"></button><button type="button" id="clear" data-i18n="39"></button>
+<label class="full"><span data-i18n="5"></span><input id="institution" maxlength="200"></label>
+<label><span data-i18n="6"></span><input id="number" maxlength="80"></label>
+<label><span data-i18n="7"></span><input id="date" type="date"></label>
+<label class="full"><span data-i18n="8"></span> *<input id="to" required maxlength="200"></label>
+<label class="full"><span data-i18n="9"></span> *<input id="subject" required maxlength="180"></label>
+<label class="full"><span data-i18n="10"></span><input id="reference" maxlength="300"></label>
+<label class="full"><span data-i18n="11"></span> *<textarea rows="6" required id="body" maxlength="8000"></textarea></label>
+<label class="full"><span data-i18n="15"></span><select id="ending"></select></label>
+<label class="full"><span data-i18n="14"></span><textarea rows="2" id="signature"></textarea></label>
+<label><span data-i18n="12"></span><textarea rows="3" id="attachments"></textarea></label>
+<label><span data-i18n="13"></span><textarea rows="3" id="distribution"></textarea></label>
+<button class="primary full" data-i18n="17"></button></div>
+</form>
+<aside><div class="bar"><strong data-i18n="32"></strong><button class="push" id="download" data-i18n="18"></button><button id="print" data-i18n="35"></button><button class="primary" id="word">Word ↓</button></div>
+<div id="status" role="status"></div>
+<article id="preview" dir="ltr" lang="tr"></article>
+<p data-i18n="29"></p></aside></div></section>
+<section hidden><h2 data-i18n="19"></h2><form class="card grid" id="quota">
+<label class="full"><span data-i18n="36"></span><input required maxlength="160" id="program"></label>
+<label><span data-i18n="20"></span><input id="base" type="number" min="0" max="1000000" value="40" required></label>
+<label><span data-i18n="21"></span><input id="rate" type="number" min="0" max="100" step=".01" value="15" required></label>
+<label><span data-i18n="22"></span><select id="round"><option value="ceil" data-i18n="23"></option><option value="round" data-i18n="24"></option><option value="floor" data-i18n="25"></option></select></label>
+<button class="primary"><span data-i18n="26"></span> +</button>
+<output id="estimate" class="full"></output></form><p data-i18n="30"></p>
+<div class="card scroll"><table><thead><tr><th data-i18n="36"></th><th data-i18n="20"></th><th data-i18n="21"></th><th data-i18n="22"></th><th data-i18n="37"></th><th>−</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="bar"><strong id="sum"></strong><button id="xlsx" class="push primary" data-i18n="27"></button></div></div></section>
+<section hidden><h2 data-i18n="28"></h2><p data-i18n="31"></p><div class="grid">
+<a class="card" href="https://www.yok.gov.tr/">Yükseköğretim Kurulu ↗</a><a class="card" href="https://www.osym.gov.tr/">ÖSYM ↗</a>
+<a class="card" href="https://www.resmigazete.gov.tr/">Resmî Gazete ↗</a><a class="card" href="https://www.mevzuat.gov.tr/">Mevzuat Bilgi Sistemi ↗</a>
+<a class="card" href="https://yokatlas.yok.gov.tr/">YÖK Atlas ↗</a><a class="card" href="https://www.cimer.gov.tr/">CİMER ↗</a>
+</div></section></main></html>

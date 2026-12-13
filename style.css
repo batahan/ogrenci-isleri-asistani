@@ -1,2 +1,22 @@
-*{box-sizing:border-box}body{margin:0;color:#152c31;background:#f2f5f4;font:16px/1.55 system-ui,sans-serif}header{padding:2rem max(calc((100vw - 72rem)/2),1rem);background:#123d42;color:white}h1,h2{line-height:1.2}main{display:grid;grid-template-columns:2fr 1fr;gap:1rem;max-width:74rem;margin:auto;padding:1rem}section{background:white;padding:1.3rem;border:1px solid #bdcfcc;border-radius:12px}section:first-child{grid-row:span 2}label{display:block;margin:.7rem 0;font-weight:600}input,textarea,select{display:block;width:100%;padding:.6rem;border:1px solid #77918e;border-radius:5px;font:inherit}button{background:#14585c;color:white;padding:.6rem 1rem;border:0;border-radius:5px;font:inherit;cursor:pointer}button:disabled{background:#667575;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere}output{font-size:1.4rem;font-weight:bold}a{color:#14585c}:focus-visible{outline:3px solid #a44e00;outline-offset:3px}@media(max-width:720px){main{grid-template-columns:1fr}}
-.scope{grid-column:1/-1;margin:0;padding:.5rem 0}header select{max-width:16rem}html[dir=rtl] pre{text-align:start}
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#152c41;font:15px/1.5 'Segoe UI',Arial,sans-serif}
+.wrap{width:min(94%,1320px);margin:auto}header{background:#112e43;color:white}svg,small{color:#9bded1}
+.bar,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.push{margin-inline-start:auto}header .bar{padding:23px 0;gap:16px}
+h1,h2{margin:0;font-size:clamp(20px,2vw,25px);letter-spacing:-.5px}h2{font-family:Georgia,serif;font-weight:normal;font-size:28px}
+nav button{background:none;border:none;color:#c5d4e0;border-radius:0;border-bottom:4px solid transparent;padding:13px 18px}
+nav button[aria-pressed=true],nav button:hover{background:#204259;border-color:#61d9bf;color:white}
+main{padding:26px 0 54px}section>h2,section>.bar{margin-bottom:18px}
+.columns{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr);align-items:start;gap:28px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.full{grid-column:1/-1}
+.card,article{background:white;border-radius:14px;padding:24px;border:1px solid #dbe2e7;box-shadow:0 4px 14px #19385007}
+input,textarea,select,button{border:1px solid #bccbd5;border-radius:7px;color:inherit;background:white;padding:10px;font:inherit}
+label,button,th{font-size:14px;font-weight:600}label{align-self:end}
+label :is(input,textarea,select){display:block;margin-top:5px;width:100%;font-weight:400;font-size:15px}header select{background:#204259;border-color:#527084;display:inline-block;width:auto;margin:0}
+textarea{resize:vertical}button,a{cursor:pointer;color:#0c625c}button:hover,a:hover{background:#e9f6f4}button:disabled{opacity:.5;cursor:default}
+.primary{background:#086e63;color:white;border-color:#086e63}.primary:hover{background:#09564e}:focus-visible{outline:3px solid #288cad;outline-offset:2px}
+aside{position:sticky;top:14px}article{border-radius:3px;min-height:490px;padding:8%;font:17px/1.55 Georgia,serif;color:#232a32;white-space:pre-wrap;overflow-wrap:anywhere;max-height:68vh;overflow:auto}
+article div{margin-bottom:1em}.center{text-align:center;font-weight:bold}.right{text-align:right}.justify{text-align:justify;text-indent:2em}
+#status,output{background:#fff2d7;color:#764c08;padding:10px 14px;border-radius:7px;margin:12px 0;overflow-wrap:anywhere}#status.ok,output{background:#d5f2e8;color:#105b51}
+p{color:#526779}table{border-collapse:collapse;width:100%;margin-bottom:20px}td,th{text-align:start;border-bottom:1px solid #dde6eb;padding:12px;overflow-wrap:anywhere}.scroll{overflow:auto}
+@media(max-width:880px){.columns{grid-template-columns:1fr}aside{position:static}nav{gap:0}nav button{padding:10px 6px}small{display:none}.card{padding:16px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}header .bar{gap:6px}nav button{font-size:12px}.bar button{padding:8px}}
+@media print{header,section>.bar,aside>:not(article),form{display:none!important}.columns,aside{display:block;position:static}article{padding:0;box-shadow:none;max-height:none;overflow:visible;border:none}body{background:white}}

@@ -1,50 +1,41 @@
 # Öğrenci İşleri Asistanı
 
-Türkiye’deki üniversite birimleri için çevrimdışı resmî yazı taslağı ve kontenjan hesaplama aracı. Kurulum ve hesap gerekmeden tarayıcıda çalışır.
+[Windows paketini indir](https://github.com/batahan/ogrenci-isleri-asistani/releases/latest) · [English](README.en.md) · [Destek](SUPPORT.md) · [Değişiklikler](CHANGELOG.md)
 
-## Hızlı başlangıç
+Üniversite personeli için çevrimdışı yazışma ve kontenjan araçları. Tarayıcıda çalışır. Hesap, Office kurulumu veya API anahtarı gerekmez.
 
-1. Depoyu indirin ve `index.html` dosyasını açın.
-2. Yatay geçiş, CİMER, komisyon veya diğer 21 işlem türünden birini seçin.
-3. Doğrulanmış bilgileri girin. Taslağı önizleyin ve TXT olarak indirin.
-4. Kontenjan aracında esas sayıyı, oranı ve yuvarlama yöntemini seçin.
+## İlk kullanım
 
-## Örnek
+ZIP dosyasının tamamını bir klasöre çıkarın. **index.html** dosyasını açın. Windows x64 paketindeki **Ogrenci-Isleri-Asistani.exe** aynı dosyayı varsayılan tarayıcıda açan isteğe bağlı başlatıcıdır. Kaynak arşivinde yalnızca başlatıcının Rust kodu bulunur.
 
-Hayalî bir kurulun 40 kontenjan için belirlediği %15 oranı, yukarı yuvarlamayla 6 kontenjan verir. Proje kurum adına oran belirlemez. Yazı metinlerini ve hesaplama girdilerini ilgili kurumun usulüne göre kontrol edin.
+## Bir yazıyı hazırlama
 
-## Veri ve kapsam
+1. Resmî yazı taslağı sekmesinden 32 işlemden birini seçin. Örneğin **Not itirazı** işlemi için ders kodu, sınav türü ve birim bilgilerini hazırlayın.
+2. Muhatap, konu ve metni doldurun. Köşeli parantezleri içerikleriyle birlikte değiştirin. Taslağı hazırla düğmesi sıradaki eksik alana götürür.
+3. Yazıda ekten söz ediliyorsa ek listesini girin. Dağıtımı, imzalayanı ve kapanışı kontrol edin. Kapanışta **—** seçimi son satırı atlar.
+4. **Taslağı kaydet** ile bitmemiş metni JSON olarak saklayın. Devam etmek için **Dosya aç** düğmesini kullanın.
+5. Eksikler giderilince DOCX veya TXT indirin. PDF için yazdırma penceresinde PDF hedefini seçin.
 
-Girdiler sayfa belleğinde işlenir. Uygulama sunucuya veri yollamaz veya kalıcı tarayıcı deposu kullanmaz. Örneklerde ve hata bildirimlerinde gerçek öğrenci verisi kullanmayın. Resmî kaynak bölümü doğrudan bağlantı sağlar. Canlı tarama, otomatik mevzuat yorumu, DOCX ve yapay zekâ entegrasyonu yol haritasındadır.
+| İşlem grubu | Örnekler |
+| --- | --- |
+| Kurumsal yazışmalar | CİMER, YÖK, ÖSYM, belge talepleri ve dağıtımlı üst yazı |
+| Öğrenim hareketliliği | Yatay geçiş, Ek Madde 1, özel öğrencilik ve intibak |
+| Kayıt ve sınav | Kayıt dondurma, muafiyet, mazeret ve not itirazı |
+| Kurullar ve programlar | Davet, gündem, karar, çift ana dal ve yan dal |
+| Mezuniyet ve kayıt sistemleri | Mezuniyet incelemesi, diploma, belge doğrulama ve YÖKSİS |
 
-## Geliştirme
+## Kontenjan çizelgesi
 
-```sh
-node --test core.test.js
-```
+Program adını, esas kontenjanı, oranı ve yuvarlama yöntemini girin. **Hesapla +** her programı ayrı satıra ekler. Örneğin 41 kişilik A programında %15 yukarı yuvarlanırsa 7, 40 kişilik B programında %15 uygulanırsa 6 kişi hesaplanır. Excel dosyasında toplam 13 görünür. Bu örnekteki oranlar temsilîdir. Her satır için kurum kararını kontrol edin.
 
-Raporlarda sorunun adımlarını, beklenen sonucu ve anonim örnek girdiyi ekleyin. Şablon değişikliğinde dayanağı ve tarihi belirtin.
+## Veri ve sınırlar
 
-## Bakım planı
+Uygulama yazıyı sunucuya göndermez. Sayfa kapanınca kaydedilmemiş çalışmalar kaybolabilir. JSON sadece yazıyı içerir. Kontenjan tablosunu Excel olarak ayrıca indirin. Dosyalar şifrelenmez. Gerçek öğrenci bilgilerini GitHub'a yüklemeyin.
 
-Kurumdan bağımsız şablonlar, dışa aktarma biçimleri ve kaynak bağlantılarının bakımı ilk önceliklerdir. Kullanım ölçütleri oluştuğunda indirilmeleri, katkıları ve saha geri bildirimlerini doğrulanabilir bağlantılarla kaydedin.
+Alan kontrolü içerik doğruluğunu, eklerin varlığını veya imza yetkisini doğrulamaz. Çıktı taslaktır. EBYS işlemleri ve güncel kurum kurallarına uygunluk kontrolü kullanıcıya aittir. Kaynak bağlantıları internet gerektirir.
 
+## Dil ve katkı
 
+Türkçe, English, 简体中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Русский, Bahasa Indonesia, اردو. İşlem adları, yazışma metinleri ve resmî kaynaklar Türkçe kalır.
 
-## Resmî yazı ve Excel
-
-Kurum, birim, sayı, tarih, muhatap, konu, ilgi, imza, ek ve dağıtım alanlarıyla taslak hazırlayın. Kapanışı muhatap ve dağıtım hiyerarşisine göre seçin. Taslak EBYS üzerinden imzalanıp gönderilmeden önce kurumun yazışma kurallarına göre incelenmelidir.
-
-Kontenjan sonucu gerçek XLSX biçiminde indirilebilir. Excel kurulumu hesaplama veya dosya oluşturma için gerekmez.
-
-Windows paketindeki Ogrenci-Isleri-Asistani.exe, aynı klasördeki index.html dosyasını açar. ZIP'in tamamını çıkarın ve dosyaları birlikte tutun. Açık kaynak kodu windows-launcher.rs dosyasındadır.
-
-İşleme göre örnek metin düğmesi 21 ayrı yazışma örneği sunar. Köşeli parantezli alanları gerçek ve doğrulanmış bilgilerle değiştirin. Yazışma düzeninde [Resmî Yazışmalar Yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2020/06/20200610-8.pdf) ve kurumunuzun güncel uygulaması esas alınır.
-
-## Languages / Dil desteği
-
-Türkçe, English, 简体中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Русский, Bahasa Indonesia, اردو.
-
-The interface follows the browser language when supported. Use the language menu to change it. Arabic and Urdu use right-to-left layout. The official-letter examples, procedure names and institution links retain their Turkish wording for use in Türkiye.
-
-For contribution, support and security reporting, see CONTRIBUTING.md, SUPPORT.md and SECURITY.md.
+Node.js 22 veya üzeriyle `node --test core.test.js` çalıştırın. [Katkı rehberi](CONTRIBUTING.md) · [Güvenlik](SECURITY.md) · [MIT](LICENSE)
