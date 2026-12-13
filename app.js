@@ -34,3 +34,10 @@ byId("xlsx").addEventListener("click",()=>{
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   } catch(error) { byId("total").value=error.message; }
 });
+byId("example").addEventListener("click",()=>{
+  const editor=byId("body");
+  if(editor.value.trim() && !window.confirm("Metni seçilen işlem örneğiyle değiştirmek istiyor musunuz?")) return;
+  editor.value=draftExamples[byId("kind").selectedIndex];
+  if(!byId("subject").value.trim()) byId("subject").value=byId("kind").value;
+  editor.focus();
+});

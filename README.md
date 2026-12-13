@@ -38,3 +38,5 @@ Kurum, birim, sayı, tarih, muhatap, konu, ilgi, imza, ek ve dağıtım alanlar�
 Kontenjan sonucu gerçek XLSX biçiminde indirilebilir. Excel kurulumu hesaplama veya dosya oluşturma için gerekmez.
 
 Windows paketindeki Ogrenci-Isleri-Asistani.exe, aynı klasördeki index.html dosyasını açar. ZIP'in tamamını çıkarın ve dosyaları birlikte tutun. Açık kaynak kodu windows-launcher.rs dosyasındadır.
+
+İşleme göre örnek metin düğmesi 21 ayrı yazışma örneği sunar. Köşeli parantezli alanları gerçek ve doğrulanmış bilgilerle değiştirin. Yazışma düzeninde [Resmî Yazışmalar Yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2020/06/20200610-8.pdf) ve kurumunuzun güncel uygulaması esas alınır.
