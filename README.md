@@ -27,7 +27,7 @@ Type a short Turkish request such as “not itirazı” to see up to three sugge
 
 Fill in the institution, reference number, date, recipient, subject, supporting reference, body, closing, signatory, attachments and distribution. The preview updates while you type. Click any missing field to jump to it. Enter the recipient, subject and body and replace all bracketed prompts to enable export. You can reset the form or reload the selected example.
 
-Choose one of nine closing phrases or **—** to omit the closing. The selected phrase starts in an indented paragraph after one blank line above the signature.
+Enter the sending office and recipient to see a suggested Turkish closing. You can override the inferred relationship or specify a delegated signing authority. The suggestion changes the letter only when you accept it. Choose one of ten closing phrases or **—** to omit the closing. The selected phrase starts in an indented paragraph after one blank line above the signature.
 
 ### Reviewing the text
 
@@ -66,7 +66,7 @@ Fakülte geçen yılın kontenjan tablosunu mu gönderdi? “Güncel tabloyu ist
 1. **Yazı yardımcısına** “Fakülteden güncel kontenjan tablosunu iste” yazın. En fazla üç öneri görünür. Dilerseniz doğrudan işlem listesinden de seçim yapabilirsiniz.
 2. **Yazıyı düzenleyin.** Kurum ve birim, sayı, tarih, muhatap, konu, ilgi, metin, kapanış, imzalayan ve unvan, ekler ve dağıtım alanlarını doldurun. Köşeli parantezli açıklamaların yerine kendi bilgilerinizi yazın.
 3. **Önizlemeyi kontrol edin.** Değişiklikler anında görünür. Eksik alanın adına tıklayınca ilgili kutuya gidersiniz. Muhatap, konu, metin ve örnekte kalan boşluklar tamamlanınca belge indirme düğmeleri açılır.
-4. **Kapanışı seçin.** Dokuz kapanış kalıbı bulunur. Metnin sonunda zaten bir kapanış varsa **—** seçeneğiyle ikinci kapanışı kaldırın. Örneği yeniden yükleyebilir veya formu temizleyebilirsiniz.
+4. **Kapanışı seçin.** On kapanış kalıbı bulunur. Metnin sonunda zaten bir kapanış varsa **—** seçeneğiyle ikinci kapanışı kaldırın. Örneği yeniden yükleyebilir veya formu temizleyebilirsiniz.
 
 **Dağıtımlı üst yazıdan bir bölüm**
 
@@ -78,6 +78,27 @@ Başkanlığımıza bildirilmesi gerekmektedir.
 ```
 
 Son cümleyle kapanış arasında bir boş satır kalır. Kapanış paragrafı içeriden başlar. İmza sağ altta yer alır.
+
+### Hangi makama nasıl hitap edilmeli?
+
+**Kurum ve birim** alanına göndereni, **Muhatap** alanına yazının gideceği makamı yazın. **Makama göre kapanış** bölümü karşılaştırmayı, gerekçeyi ve önerilen ifadeyi gösterir. **Öneriyi uygula** düğmesine basana kadar seçtiğiniz kapanış korunur.
+
+| Gönderen | Muhatap | Önerinin gerekçesi |
+| --- | --- | --- |
+| Öğrenci İşleri Daire Başkanlığı | Rektörlük | Üst makama arz |
+| Öğrenci İşleri Daire Başkanlığı | Personel Daire Başkanlığı | Aynı düzeydeki makama arz |
+| Daire Başkanlığı | Kendisine bağlı şube müdürlüğü | Alt makama rica |
+| Üniversite | Dışişleri Bakanlığı, mahkeme veya başsavcılık | Açık bir ast-üst ilişkisi saptanmadığında arz |
+| Daire Başkanlığı | Genel Sekreterlik ve bağlı şube müdürlüğü | Karma dağıtımda arz ve rica |
+
+Listede 57 makam ve kurum örneği bulunur. Bakanlıklar, adliyeler, mahkemeler, savcılıklar, büyükelçilikler, konsolosluklar ve yerel idareler de yer alır. Tam resmî adresi ve hitap ekini kendiniz kontrol edin.
+
+- Dağıtımda her muhatabı ayrı satıra yazın. Parantez içindeki alt birim yerine ilk satırdaki idare esas alınır.
+- Başka bir makam adına imza atılıyorsa yetkiyi devreden makamı girin. Örneğin rektör adına imzalanan yazıda Rektörlük seçilir.
+- Karşılaştırma, birim adları ve örnek bir üniversite teşkilatı üzerinden yapılır. Kurumun güncel teşkilat şeması veya imza yönergesi farklıysa konumu elle seçin. Gönderen, imza, muhatap veya dağıtım değiştiğinde otomatik değerlendirmeye dönülür.
+- Önerinin gerekçesi yalnızca ekranda görünür. Makam tercihleri JSON taslağına kaydedilir.
+
+[Resmî Yazışmalar Yönetmeliği, madde 16/12](https://www.tuik.gov.tr/media/corporatecontent/21.5.2646Resmi_Yazismalarda_Uygulanacak_Usul_ve_Esaslar_Hakkinda_Yonetmelik.pdf#page=6) · [Yazışma kılavuzu](https://rayp.adalet.gov.tr/resimler/619/dosya/kilavuz25-03-20263-21-pm.pdf#page=34)
 
 ### Yazım ve içerik kontrolü
 
@@ -147,3 +168,4 @@ Denetim her hatayı veya kişisel bilgiyi yakalayamaz. Uygulama yazıyı imzalam
 **Excel dosyasını neden indiremiyorum?** En az bir program ekleyin. Bir satırı düzenliyorsanız önce Güncelle veya İptal düğmesine basın.
 
 [Hata bildir / Report an issue](https://github.com/batahan/ogrenci-isleri-asistani/issues/new) · [Katkı ve testler](CONTRIBUTING.md) · [Güvenlik](SECURITY.md) · [Sürüm notları](https://github.com/batahan/ogrenci-isleri-asistani/releases) · [MIT](LICENSE)
+

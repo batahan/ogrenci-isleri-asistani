@@ -19,9 +19,10 @@ for(const [code,name] of Object.entries(languageNames)) $("language").add(new Op
 for(const name of topics) $("kind").add(new Option(name,name));
 for(const name of closing) $("ending").add(new Option(name,name));
 function read(){
- return {schema:1,kind:$("kind").value,...Object.fromEntries(fields.map(k=>[k,$(k).value]))};
+ return {schema:1,authority:$("authority").value,scope:$("scope").value,kind:$("kind").value,...Object.fromEntries(fields.map(k=>[k,$(k).value]))};
 }
 function render(){
+ showAdvice();
  renderReview();
  const d=read();
  $("preview").replaceChildren(...parts(d).map(([style,text])=>Object.assign(el("div",text),{className:style})));
@@ -63,7 +64,10 @@ $("clear").onclick=()=>{
  if(!confirm(t(40)))return;
  $("editor").reset();current=0;$("ending").selectedIndex=defaultEnding(0);$("intent").value="";suggest();render();
 };
-$("editor").oninput=render;
+$("editor").oninput=e=>{
+ if(["to","institution","authority","signature","distribution"].includes(e.target.id))$("scope").value="auto";
+ render();
+};
 $("editor").onsubmit=e=>{
  e.preventDefault();render();
  const d=read();
@@ -83,6 +87,8 @@ $("file").onchange=async()=>{
   if(file.size>2000000)throw Error();
   const d=parseFile(await file.text());
   if(!confirm(t(40)))return;
+  $("authority").value=d.authority||"";
+  $("scope").value=d.scope||"auto";
   for(const key of ["kind",...fields])$(key).value=d[key];
   current=$("kind").selectedIndex;render();
  }catch{alert(t(41));}finally{$("file").value="";}
@@ -112,7 +118,7 @@ function normalizeSearch(value){
 }
 $("search").oninput=()=>{
  let count=0;
- for(const a of document.links){
+ for(const a of document.querySelectorAll("main section:last-child a")){
   a.hidden=!normalizeSearch(a.textContent+" "+a.hostname).includes(normalizeSearch($("search").value));
   if(!a.hidden)count++;
  }
@@ -220,6 +226,48 @@ $("undo").onclick=()=>{
  lastEdit=null;
  render();
 };
-example();estimate();$("language").onchange();
 
+
+
+for(const name of officeNames)$("offices").append(new Option(name,name));
+const explanations={
+ up:"Muhatap üst makam olduğu için arz kullanılır.",
+ equal:"Aynı düzeydeki makamlar arasında arz kullanılır.",
+ down:"Gönderene bağlı alt makama yazıldığı için rica kullanılır.",
+ mixed:"Dağıtımda hem arz hem rica gerektiren muhataplar var.",
+ external:"Doğrudan ast-üst ilişkisi belirlenemediğinde kılavuz arz kullanımını önerir.",
+ person:"Gerçek kişiye yazarken makam karşılaştırması yapılmaz.",
+ unknown:"Makam adlarını kontrol edin veya muhatabın konumunu yukarıdan seçin."
+};
+function showAdvice(){
+ const d=read(),a=advise(d);
+ const panel=$("reason"),button=$("acceptEnding");
+ panel.replaceChildren();
+ button.hidden=true;
+ if(d.scope==="auto"&&(!a.comparisons.length||(!a.from&&a.scope!=="person"))){
+  panel.textContent="Öneri için kurum ve birim ile muhatabı yazın.";
+  return;
+ }
+ const manual=d.scope!=="auto";
+ panel.append(el("strong",scopeNames[a.scope]+(manual?" · Sizin seçiminiz":" · Otomatik değerlendirme")));
+ if(a.from)panel.append(el("div",(a.delegated?"Adına imzalanan makam":"Gönderen")+" · "+a.from+" ("+a.source+")"));
+ for(const c of a.comparisons.slice(0,8)){
+  panel.append(el("div",c.name+" · "+types[c.type]+(manual?"":" · "+scopeNames[c.scope])));
+ }
+ if(a.comparisons.length>8)panel.append(el("div","Toplam "+a.comparisons.length+" muhatap değerlendirildi."));
+ panel.append(el("p",explanations[a.scope]));
+ if(!manual&&["up","down","equal","mixed"].includes(a.scope))panel.append(el("div","Aynı teşkilata bağlı olduklarını kontrol edin."));
+ if(!a.suggestion)return;
+ panel.append(el("strong","Öneri · "+a.suggestion));
+ if(a.conflict)panel.append(el("div","Seçili kapanış bu öneriyle uyuşmuyor. Değiştirmek için öneriyi uygulayın."));
+ if(d.ending===a.suggestion)panel.append(el("div","Bu kapanış seçili."));
+ else if(/(?:arz ederim|rica ederim|bilgilerinize sunulur|saygılarımla)[.!]?\s*$/iu.test(d.body))
+  panel.append(el("div","Metinde kapanış var. İkinci bir kapanış eklemeden önce metni düzenleyin."));
+ else button.hidden=false;
+}
+$("acceptEnding").onclick=()=>{
+ const {suggestion}=advise(read());
+ if(suggestion){$("ending").value=suggestion;render();}
+};
+example();estimate();$("language").onchange();
 

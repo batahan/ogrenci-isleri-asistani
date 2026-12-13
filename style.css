@@ -41,3 +41,12 @@ aside{max-height:calc(100vh - 30px);overflow:auto;padding-right:5px}
 #matches button{flex:1 1 230px;max-width:410px}#matches small{white-space:normal;overflow-wrap:anywhere}
 #preview .justify:has(+ .closing){margin-bottom:1.55em;margin-bottom:1lh;break-after:avoid}
 #preview .closing{margin-top:0;text-indent:1.2cm;text-align:left;break-before:avoid;break-inside:avoid}
+.advice{min-width:0;margin:0;border:1px solid #b8d9d3;border-radius:12px;background:#f4faf9;padding:14px 18px}
+.advice legend{font-weight:650;color:#09564e;padding:0 6px}
+.advice label{display:block;margin-bottom:10px}
+.advice details,.advice button{margin-top:10px}
+.advice summary{cursor:pointer;color:#09564e}
+.advice a{padding:0}
+#reason,.advice details{font-size:14px;overflow-wrap:anywhere}
+#reason p{margin:6px 0}
+#reason strong{display:block;color:#075749;margin:6px 0}

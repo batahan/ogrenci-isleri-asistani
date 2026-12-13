@@ -129,3 +129,38 @@ test('DOCX keeps an indented closing after one blank paragraph before the signat
  assert.match(paragraphs[i+1],/İmza/);
  assert.equal(parts({...d,ending:'—'}).some(([style])=>style==='closing'),false);
 });
+const {advise,officeType,officeNames,relation}=require('./core');
+test('internal directions, peers and delegated signatures',()=>{
+ const office='Öğrenci İşleri Daire Başkanlığı';
+ assert.equal(relation(office,'REKTÖRLÜĞÜNE'),'up');
+ assert.equal(relation(office,'Personel Daire Başkanlığına'),'equal');
+ assert.equal(relation(office,'Kayıt Kabul Şube Müdürlüğüne'),'down');
+ assert.equal(relation('Dekanlık','İktisat Bölümü Başkanlığına'),'down');
+ assert.equal(relation('A Üniversitesi Rektörlüğü','B Üniversitesi Dekanlığı'),'external');
+ const a=advise({institution:office,to:'Genel Sekreterliğe',signature:'Örnek\nRektör a.\nGenel Sekreter',ending:'Bilgilerinize arz ederim.'});
+ assert.equal(a.scope,'down');assert.equal(a.suggestion,'Gereğini rica ederim.');assert.ok(a.conflict);
+});
+test('external public offices are not assumed to be superiors',()=>{
+ for(const n of officeNames)assert.notEqual(officeType(n),'unknown',n);
+ for(const to of ['Dışişleri Bakanlığına','MİLLÎ EĞİTİM BAKANLIĞINA','Cumhuriyet Başsavcılığına','Aydın 2. Asliye Hukuk Mahkemesine','Berlin Büyükelçiliğine','İzmir Adliyesine','Başkonsolosluğuna','YÖK Başkanlığına','Adalet Bakanlığına']){
+  const result=advise({institution:'Rektörlük',to});
+  assert.equal(result.scope,'external',to);
+  assert.equal(result.suggestion,'Gereğini bilgilerinize arz ederim.');
+ }
+});
+test('mixed list, parenthesized unit, manual override and unknown recipient',()=>{
+ const d={institution:'Daire Başkanlığı',to:'REKTÖRLÜĞÜNE (Personel Daire Başkanlığı)'};
+ assert.equal(advise(d).scope,'up');
+ assert.equal(advise({...d,distribution:'Gereği:\nŞube Müdürlüğüne\nBilgi:\nRektörlüğe'}).scope,'mixed');
+ assert.equal(advise({...d,to:'Bilinmeyen'}).suggestion,undefined);
+ assert.equal(advise({...d,to:'Bilinmeyen',scope:'person'}).suggestion,'Bilgilerinize sunulur.');
+ assert.equal(advise({...d,authority:'Rektörlük',to:'Dekanlık'}).scope,'down');
+ assert.equal(advise({...d,distribution:'Dekanlık\nBilinmeyen'}).scope,'unknown');
+});
+test('authority settings stay in JSON and out of the exported letter',()=>{
+ const {parseFile,fields}=require('./core');
+ const data={...Object.fromEntries(fields.map(k=>[k,''])),schema:1,kind:topics[0],body:'Metin.',subject:'Yazı',to:'Dekanlık',ending:'Gereğini rica ederim.',authority:'Rektörlük',scope:'down'};
+ assert.deepEqual(parseFile(JSON.stringify(data)),data);
+ assert.doesNotMatch(formatDraft(data),/Rektörlük|down/);
+ assert.throws(()=>parseFile(JSON.stringify({...data,scope:'other'})));
+});

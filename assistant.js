@@ -92,7 +92,7 @@ function review(d){
  }
  if(!d.attachments?.trim())warn(/(?<!\p{L})(ekte|ektedir|ekli|ekteki|ekinde|ekindeki|ilişikte)(?!\p{L})/iu,"Yazıda ekten söz ediyorsunuz. Ekler alanına belgenin adını yazın. Gönderirken dosyayı da eklemeyi unutmayın.");
  if(!d.reference?.trim())warn(/(?:İlgi|ilgi) yazı/u,"Yazının tarih ve sayısını ilgi alanına ekleyin.");
- if(d.ending&&d.ending!=="—")warn(/(?:arz ederim|rica ederim|saygılarımızla|iyi çalışmalar dileriz|bilgilerinize sunarız)[.!]?\s*$/iu,"Metnin kendi kapanışı var. Kapanış menüsünden — seçebilir veya tekrarı kaldırabilirsiniz.","Kapanış");
+ if(d.ending&&d.ending!=="—")warn(/(?:arz ederim|rica ederim|saygılarımızla|iyi çalışmalar dileriz|bilgilerinize sunarız|bilgilerinize sunulur)[.!]?\s*$/iu,"Metnin kendi kapanışı var. Kapanış menüsünden — seçebilir veya tekrarı kaldırabilirsiniz.","Kapanış");
  warn(/en kısa sürede|ivedilikle|bir an önce/iu,"Süre belirliyse doğrulanmış son tarihi ve iletim kanalını yazın.","Üslup");
  warn(/(?:işbu|bahse konu|mezkûr)(?!\p{L})/iu,"Belgeyi adıyla belirtmek ifadeyi daha anlaşılır kılabilir.","Üslup");
  return issues;
@@ -103,6 +103,7 @@ function corrected(value,issue){
  return value.slice(0,at)+fix+value.slice(at+found.length);
 }
 if(typeof module!=="undefined")module.exports={review,corrected,buildIndex,spellings};
+
 
 
 
