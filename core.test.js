@@ -18,13 +18,13 @@ test('formats draft with optional reference',()=>{
  assert.match(formatDraft({...input,reference:'Örnek karar'}),/İlgi: Örnek karar/);
  assert.throws(()=>formatDraft({...input,body:' '}),TypeError);
 });
-test('workflow catalogue has distinct entries',()=>assert.equal(new Set(topics).size,32));
+test('workflow catalogue has distinct entries',()=>assert.equal(new Set(topics).size,38));
 test('locale dictionaries cover the interface',()=>{
  const {locales,languageNames}=require('./i18n');
  assert.deepEqual(Object.keys(locales),Object.keys(languageNames));
  assert.equal(Object.keys(locales).length,12);
  for(const [code,dict] of Object.entries(locales)) {
-  assert.equal(dict.length,44,code);
+  assert.equal(dict.length,49,code);
   assert.ok(dict.every(text=>typeof text==='string'&&text.trim()),code);
  }
  const tags=[...require('node:fs').readFileSync('index.html','utf8').matchAll(/data-i18n="(\d+)"/g)].map(x=>+x[1]);
@@ -42,6 +42,7 @@ test('draft file round trip and schema validation',()=>{
  const data={...Object.fromEntries(fields.map(k=>[k,''])),schema:1,kind:topics[1],body:'Örnek',ending:'—'};
  assert.deepEqual(parseFile(JSON.stringify(data)),data);
  assert.throws(()=>parseFile('{}'));
+ for(const invalid of [{date:'2026-02-30'},{subject:'x'.repeat(181)}])assert.throws(()=>parseFile(JSON.stringify({...data,...invalid}))); 
 });
 test('Word and Excel keep user input as text',async()=>{
  const {createDocument,createWorkbook}=require('./excel');
@@ -51,3 +52,45 @@ test('Word and Excel keep user input as text',async()=>{
   assert.equal((await blob.text()).slice(0,2),'PK');
  }
 });
+const {review,corrected,buildIndex,spellings}=require('./assistant');
+const rank=buildIndex(topics,require('./examples'));
+test('recommendations work on short Turkish requests',()=>{
+ for(const [text,i] of [["eski kontenjan tablosunu tekrar iste",32],["EBYS imzalı cevap",33],["not itirazı",28],["mazeret sınavı",27],["eksik evrak tamamla",34],["kayit dondurma",21],["yöksis program adı düzelt",18]]){
+  assert.equal(rank(text)[0]?.i,i,text);
+ }
+ assert.deepEqual(rank('xyzq123'),[]);
+});
+test('all spelling pairs and uppercase Turkish letters',()=>{
+ for(const [body,fix] of spellings)assert.equal(review({body})[0]?.fix,fix,body);
+ assert.equal(review({body:"YANLIŞ YANLIZ"})[0].fix,"YALNIZ");
+ assert.equal(review({body:"Herkes yalnız bir şey istedi. YÖKSİS"}).length,0);
+});
+test('exact offsets and stale suggestions',()=>{
+ const body="İşlem 📄 bir çok kez yapıldı.";
+ const issue=review({body})[0];
+ assert.equal(corrected(body,issue),"İşlem 📄 birçok kez yapıldı.");
+ assert.throws(()=>corrected("XX"+body,issue));
+});
+test('reminders never rewrite a date, attachment or personal data',()=>{
+ const found=review({body:"Ekte 29.02.2025 tarihli yazı var. test@example.invalid"});
+ assert.deepEqual(found.map(x=>x.category).sort(),["Gizlilik","Tarih","İçerik"].sort());
+ assert.ok(found.every(x=>x.fix===null));
+ assert.deepEqual(review({body:"Ekte 29.02.2024 tarihli yazı var.",attachments:"Liste"}),[]);
+});
+test('spacing preserves numeric decimals and checks repeated words',()=>{
+ assert.deepEqual(review({body:"Oran %12,5 olarak belirlendi."}),[]);
+ assert.equal(review({body:"Belge ve ve ekleri."})[0].category,"Tekrar");
+ assert.equal(review({body:"Ekler,belgeler"})[0].fix,", ");
+});
+test('closing integrates with an unfinished request and flags duplicates',()=>{
+ assert.match(formatDraft({to:'A',subject:'B',body:'İletilmesi hususunda',ending:'Gereğini arz ederim.'}),/hususunda gereğini arz ederim\.$/);
+ assert.equal(review({body:'Bilgilerinize arz ederim.',ending:'Gereğini rica ederim.'})[0].category,'Kapanış');
+});
+test('every template can be found and has no spelling replacements',()=>{
+ const examples=require('./examples');
+ topics.forEach((name,i)=>{
+ assert.ok(rank(name).some(r=>r.i===i),name);
+ assert.deepEqual(review({subject:name,body:examples[i]}).filter(x=>x.fix!==null),[],name);
+ });
+});
+test('release dependencies agree with launcher and manifest',()=>{require('./verify');});

@@ -4,7 +4,7 @@
 <title>Öğrenci İşleri Asistanı</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="core.js"></script><script defer src="excel.js"></script>
-<script defer src="examples.js"></script><script defer src="i18n.js"></script><script defer src="app.js"></script>
+<script defer src="examples.js"></script><script defer src="i18n.js"></script><script defer src="assistant.js"></script><script defer src="app.js"></script>
 <header><div class="wrap bar">
 <svg width="42" height="42" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 14 20 5l17 9H3ZM5 31h30M2 35h36M8 17v11m8-11v11m8-11v11m8-11v11"/></svg>
 <div><h1 data-i18n="0"></h1><small data-i18n="2"></small></div>
@@ -13,6 +13,7 @@
 <main class="wrap">
 <section>
 <div class="bar"><h2 data-i18n="3"></h2><button id="open" class="push" data-i18n="34"></button><input type="file" hidden id="file" accept=".json"><button id="save" data-i18n="33"></button></div>
+<div class="helper" lang="tr" dir="ltr"><label for="intent">Yazı yardımcısı <span> · Çevrimdışı şablon önerisi</span></label><div class="bar"><input type="search" id="intent" maxlength="400" autocomplete="off" placeholder="Örn. Eski kontenjan tablosunu güncel biçimde yeniden iste"><button id="suggest">Şablon öner</button></div><div id="matches" aria-live="polite"></div></div>
 <div class="columns">
 <form id="editor" autocomplete="off" class="card">
 <div class="grid">
@@ -26,13 +27,14 @@
 <label class="full"><span data-i18n="10"></span><input id="reference" maxlength="300"></label>
 <label class="full"><span data-i18n="11"></span> *<textarea rows="6" required id="body" maxlength="8000"></textarea></label>
 <label class="full"><span data-i18n="15"></span><select id="ending"></select></label>
-<label class="full"><span data-i18n="14"></span><textarea rows="2" id="signature"></textarea></label>
-<label><span data-i18n="12"></span><textarea rows="3" id="attachments"></textarea></label>
-<label><span data-i18n="13"></span><textarea rows="3" id="distribution"></textarea></label>
+<label class="full"><span data-i18n="14"></span><textarea rows="2" id="signature" maxlength="50000"></textarea></label>
+<label><span data-i18n="12"></span><textarea rows="3" id="attachments" maxlength="50000"></textarea></label>
+<label><span data-i18n="13"></span><textarea rows="3" id="distribution" maxlength="50000"></textarea></label>
 <button class="primary full" data-i18n="17"></button></div>
 </form>
 <aside><div class="bar"><strong data-i18n="32"></strong><button class="push" id="download" data-i18n="18"></button><button id="print" data-i18n="35"></button><button class="primary" id="word">Word ↓</button></div>
 <div id="status" role="status"></div>
+<details id="audit" open lang="tr" dir="ltr"><summary id="auditTitle">Türkçe yazım denetimi</summary><div id="report"></div><button id="undo" hidden>Son düzeltmeyi geri al</button></details>
 <article id="preview" dir="ltr" lang="tr"></article>
 <p data-i18n="29"></p></aside></div></section>
 <section hidden><h2 data-i18n="19"></h2><form class="card grid" id="quota">
@@ -40,12 +42,12 @@
 <label><span data-i18n="20"></span><input id="base" type="number" min="0" max="1000000" value="40" required></label>
 <label><span data-i18n="21"></span><input id="rate" type="number" min="0" max="100" step=".01" value="15" required></label>
 <label><span data-i18n="22"></span><select id="round"><option value="ceil" data-i18n="23"></option><option value="round" data-i18n="24"></option><option value="floor" data-i18n="25"></option></select></label>
-<button class="primary"><span data-i18n="26"></span> +</button>
+<div><button class="primary" id="apply"><span data-i18n="26"></span> +</button> <button type="button" id="cancel" data-i18n="46" hidden></button></div>
 <output id="estimate" class="full"></output></form><p data-i18n="30"></p>
 <div class="card scroll"><table><thead><tr><th data-i18n="36"></th><th data-i18n="20"></th><th data-i18n="21"></th><th data-i18n="22"></th><th data-i18n="37"></th><th>−</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="bar"><strong id="sum"></strong><button id="xlsx" class="push primary" data-i18n="27"></button></div></div></section>
-<section hidden><h2 data-i18n="28"></h2><p data-i18n="31"></p><div class="grid">
-<a class="card" href="https://www.yok.gov.tr/">Yükseköğretim Kurulu ↗</a><a class="card" href="https://www.osym.gov.tr/">ÖSYM ↗</a>
+<section hidden><h2 data-i18n="28"></h2><p data-i18n="31"></p><label><span data-i18n="47"></span><input type="search" id="search"></label><p id="empty" data-i18n="48" hidden></p><div class="grid">
+<a class="card" href="https://www.yok.gov.tr/">Yükseköğretim Kurulu (YÖK) ↗</a><a class="card" href="https://www.osym.gov.tr/">ÖSYM ↗</a>
 <a class="card" href="https://www.resmigazete.gov.tr/">Resmî Gazete ↗</a><a class="card" href="https://www.mevzuat.gov.tr/">Mevzuat Bilgi Sistemi ↗</a>
 <a class="card" href="https://yokatlas.yok.gov.tr/">YÖK Atlas ↗</a><a class="card" href="https://www.cimer.gov.tr/">CİMER ↗</a>
 </div></section></main></html>

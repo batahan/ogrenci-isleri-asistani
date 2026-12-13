@@ -20,3 +20,22 @@ p{color:#526779}table{border-collapse:collapse;width:100%;margin-bottom:20px}td,
 @media(max-width:880px){.columns{grid-template-columns:1fr}aside{position:static}nav{gap:0}nav button{padding:10px 6px}small{display:none}.card{padding:16px}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}header .bar{gap:6px}nav button{font-size:12px}.bar button{padding:8px}}
 @media print{header,section>.bar,aside>:not(article),form{display:none!important}.columns,aside{display:block;position:static}article{padding:0;box-shadow:none;max-height:none;overflow:visible;border:none}body{background:white}}
+#status button{padding:3px 7px;margin:2px;border-color:#ddbe80;background:#fffaf0;color:#6c4400}
+#status button:hover{border-color:#855800}
+#search{max-width:520px;margin-bottom:20px}
+td:last-child{white-space:nowrap}td button+button{margin-inline-start:6px}
+#quota button{align-self:end}
+[hidden]{display:none!important}
+@media print{.wrap{width:100%}main.wrap{padding:0}article{min-height:0}article .right{break-inside:avoid}}
+.helper,#audit{background:white;border:1px solid #cddde1;border-radius:12px;padding:15px 18px;margin-bottom:16px}
+.helper label,#audit summary{color:#09564e;font-weight:650}.helper label span{color:#536b7b;font-weight:400}
+.helper .bar{margin-top:8px}.helper input{flex:1;min-width:180px}
+#matches{display:flex;flex-wrap:wrap;gap:8px}#matches:not(:empty){margin-top:10px}
+#matches button{text-align:left}#matches small{display:block;color:#526779;font-weight:400;margin-top:4px}
+#audit summary{cursor:pointer}#report{max-height:185px;overflow:auto;font-size:14px;margin-top:8px;color:#465769}
+#report>div{border-top:1px solid #dbe2e7;padding:9px 0}#report strong{color:#844613}
+#report button,#undo{padding:5px 9px;margin:6px 6px 0 0;overflow-wrap:anywhere;max-width:100%}
+aside{max-height:calc(100vh - 30px);overflow:auto;padding-right:5px}
+@media(max-width:880px),print{aside{max-height:none;overflow:visible;padding:0}}
+@media print{.helper,#audit{display:none!important}}
+#matches button{flex:1 1 230px;max-width:410px}#matches small{white-space:normal;overflow-wrap:anywhere}

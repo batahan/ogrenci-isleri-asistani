@@ -434,3 +434,18 @@ id:"Pratinjau|Simpan draf|Buka berkas|Cetak / PDF|Program|Total|Kolom kosong|Ber
 ur:"پیش منظر|مسودہ محفوظ کریں|فائل کھولیں|پرنٹ / PDF|پروگرام|کل|نامکمل خانے|صاف کریں|مسودہ تبدیل کریں؟|غلط فائل|خانے مکمل ہیں|حذف کریں"
 };
 for(const [code,text] of Object.entries(extraLabels)) locales[code].push(...text.split("|"));
+const actions={
+ tr:"Düzenle|Güncelle|İptal|Kaynak ara|Sonuç bulunamadı",
+ en:"Edit|Update|Cancel|Search sources|No results",
+ zh:"编辑|更新|取消|搜索来源|没有结果",
+ hi:"संपादित करें|अपडेट करें|रद्द करें|स्रोत खोजें|कोई परिणाम नहीं",
+ es:"Editar|Actualizar|Cancelar|Buscar fuentes|Sin resultados",
+ ar:"تعديل|تحديث|إلغاء|البحث في المصادر|لا توجد نتائج",
+ fr:"Modifier|Mettre à jour|Annuler|Rechercher une source|Aucun résultat",
+ bn:"সম্পাদনা|হালনাগাদ|বাতিল|উৎস খুঁজুন|ফলাফল নেই",
+ pt:"Editar|Atualizar|Cancelar|Buscar fontes|Sem resultados",
+ ru:"Изменить|Обновить|Отмена|Поиск источников|Нет результатов",
+ id:"Edit|Perbarui|Batal|Cari sumber|Tidak ada hasil",
+ ur:"ترمیم|اپ ڈیٹ|منسوخ|ذرائع تلاش کریں|کوئی نتیجہ نہیں"
+};
+for(const [code,text] of Object.entries(actions)) locales[code].push(...text.split("|"));

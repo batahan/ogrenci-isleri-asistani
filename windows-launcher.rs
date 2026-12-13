@@ -1,26 +1,33 @@
-#![cfg_attr(windows, windows_subsystem = "windows")]
-use std::{fs, io, path::Path, process::Command};
+#![windows_subsystem = "windows"]
+use std::{ffi::OsStr, os::windows::ffi::OsStrExt, ptr::null};
 
-fn launch() -> io::Result<()> {
-    let exe = std::env::current_exe()?;
-    let directory = exe.parent().ok_or_else(|| io::Error::other("Missing application directory"))?;
-    let page = directory.join("index.html");
-    if !page.is_file() {
-        return Err(io::Error::new(io::ErrorKind::NotFound, "index.html"));
-    }
-    open_page(&fs::canonicalize(page)?)
+#[link(name="shell32")]
+extern "system" {
+    fn ShellExecuteW(hwnd: isize, op: *const u16, file: *const u16, args: *const u16, dir: *const u16, show: i32) -> isize;
 }
-
-fn open_page(page: &Path) -> io::Result<()> {
-    Command::new("explorer.exe").arg(page).spawn().map(|_| ())
+#[link(name="user32")]
+extern "system" {
+    fn MessageBoxW(hwnd: isize, msg: *const u16, title: *const u16, flags: u32) -> i32;
 }
-
-fn main() -> std::process::ExitCode {
-    match launch() {
-        Ok(()) => std::process::ExitCode::SUCCESS,
-        Err(error) => {
-            eprintln!("Öğrenci İşleri Asistanı: {error}");
-            std::process::ExitCode::FAILURE
+fn wide(s: impl AsRef<OsStr>) -> Vec<u16> {
+    s.as_ref().encode_wide().chain(Some(0)).collect()
+}
+fn launch() -> Result<(),String> {
+    let exe=std::env::current_exe().map_err(|e|e.to_string())?;
+    for name in ["index.html","core.js","assistant.js","app.js","examples.js","excel.js","i18n.js","style.css"] {
+        if !exe.with_file_name(name).is_file(){
+            return Err(format!("{} bulunamadı. ZIP dosyasının tamamını aynı klasöre çıkarın.", name));
         }
     }
+    let page=wide(exe.with_file_name("index.html"));
+    let result=unsafe{ShellExecuteW(0,wide("open").as_ptr(),page.as_ptr(),null(),null(),1)};
+    if result<=32 {return Err(format!("Tarayıcı açılamadı ({}). index.html dosyasını tarayıcıda açın.",result));}
+    Ok(())
+}
+fn main()->std::process::ExitCode {
+    if let Err(e)=launch(){
+        unsafe{MessageBoxW(0,wide(e).as_ptr(),wide("Öğrenci İşleri Asistanı").as_ptr(),16);}
+        return std::process::ExitCode::FAILURE;
+    }
+    std::process::ExitCode::SUCCESS
 }
