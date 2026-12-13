@@ -3,8 +3,8 @@ const fs=require("node:fs");
 const crypto=require("node:crypto");
 const assert=require("node:assert/strict");
 const files=["index.html","style.css","core.js","app.js","assistant.js","examples.js","i18n.js","excel.js",
- "benchmark.js","verify.js","core.test.js","windows-launcher.rs","README.md","README.en.md","EVALUATION.md",
- "RELEASING.md","CHANGELOG.md","LICENSE","SECURITY.md","SUPPORT.md","CONTRIBUTING.md"];
+ "benchmark.js","verify.js","core.test.js","windows-launcher.rs","README.md",
+ "LICENSE","SECURITY.md","CONTRIBUTING.md"];
 const win=process.argv.includes("--windows");
 const html=fs.readFileSync("index.html","utf8");
 const launcher=fs.readFileSync("windows-launcher.rs","utf8");
@@ -24,3 +24,4 @@ const manifest=files.map(name=>{
 });
 if(win)fs.writeFileSync("SHA256SUMS.txt",manifest.join("\n")+"\n");
 console.log(files.length+" files checked");
+

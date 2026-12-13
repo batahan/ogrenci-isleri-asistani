@@ -2,7 +2,7 @@
 
 **Student Affairs Assistant** was built for student affairs offices at universities in Türkiye. Staff can draft a letter to a faculty, reply to a student, check a quota table and prepare documents for review. The app runs offline in a browser. **Turkish is the primary language.** The interface offers 11 additional languages.
 
-[Download for Windows](https://github.com/batahan/ogrenci-isleri-asistani/releases/latest) · [English guide](README.en.md) · [Türkçe kullanım](#türkçe-kullanım) · [38 yazı örneği](#38-yazı-örneği)
+[Download for Windows](https://github.com/batahan/ogrenci-isleri-asistani/releases/latest) · [Türkçe kullanım](#türkçe-kullanım) · [38 yazı örneği](#38-yazı-örneği)
 
 | Task | What you can do |
 | --- | --- |
@@ -12,9 +12,52 @@
 | Plan quotas | Compare programs, choose how each result is rounded and export the table to Excel. |
 | Look up a source | Search the directory of six Turkish public services. Opening a website requires internet access. |
 
+<details>
+<summary>English guide</summary>
+
+### Getting started
+
+Extract the entire ZIP. On Windows x64, open **Ogrenci-Isleri-Asistani.exe** to launch your default browser. You can also open **index.html** directly. No account, API key or Office installation is required.
+
+Choose **English** from the **Dil** menu. The interface supports Turkish, English, Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Russian, Indonesian and Urdu. Arabic and Urdu use a right-to-left layout. The letters, workflow names and writing advice stay in Turkish.
+
+### Drafting correspondence
+
+Type a short Turkish request such as “not itirazı” to see up to three suggested templates. You can also browse the workflow list. It covers student replies, transfer requests, enrolment, examinations, graduation, committee meetings, official correspondence and records corrections.
+
+Fill in the institution, reference number, date, recipient, subject, supporting reference, body, closing, signatory, attachments and distribution. The preview updates while you type. Click any missing field to jump to it. Enter the recipient, subject and body and replace all bracketed prompts to enable export. You can reset the form or reload the selected example.
+
+Choose one of nine closing phrases or **—** to omit the closing. The selected phrase starts in an indented paragraph after one blank line above the signature.
+
+### Reviewing the text
+
+The checker combines 30 dictionary entries with checks for spacing, punctuation, repeated words, impossible dates, missing attachments or references, vague deadlines and duplicate closings. An email address or an 11-digit number prompts a privacy reminder. Select the flagged phrase to locate it. Apply individual corrections and undo the most recent one before editing again.
+
+### Saving work
+
+| Format | Use |
+| --- | --- |
+| JSON | Save an incomplete letter and reopen it later, including letters from previous versions. |
+| DOCX | Edit the formatted draft in Word. |
+| TXT | Transfer the text to another system. |
+| Print / PDF | Use your browser’s print dialog. |
+| XLSX | Export the separate quota table and its total. |
+
+### Quotas and reference sites
+
+Enter the program, base and percentage. Choose rounding up, down or to the nearest integer. Check the live result before adding a row. Edit, cancel or remove rows as needed. The total updates after each saved change. Verify the rate and rounding policy with your institution.
+
+Search the directory of YÖK, ÖSYM, Resmî Gazete, Mevzuat Bilgi Sistemi, YÖK Atlas and CİMER with or without Turkish accents. Opening an external site requires internet access.
+
+### Before closing
+
+Save the letter and spreadsheet separately. There is no automatic draft history. Downloads are unencrypted. The checker cannot reliably identify every mistake or personal detail. Attach the actual files, verify the recipient and signing authority, and send the letter through your institution’s own system.
+
+</details>
+
 ## Türkçe kullanım
 
-Bir fakülteden gelen kontenjan tablosu geçen yıla aitse önce güncel tabloyu isteyebilir, yanıt geldiğinde programların kontenjanlarını hesaplayabilir ve sonuçları tek bir Excel dosyasında toplayabilirsiniz. Öğrenci İşleri Asistanı, Türkiye’deki üniversitelerin öğrenci işleri birimlerinde yürütülen bu tür günlük işlemler için hazırlandı.
+Fakülte geçen yılın kontenjan tablosunu mu gönderdi? “Güncel tabloyu iste” yazın, önerilen metni biriminize göre düzenleyin. Yanıt geldiğinde programların kontenjanlarını hesaplayıp tek bir Excel dosyasında toplayabilirsiniz.
 
 **[Son sürümü indirin](https://github.com/batahan/ogrenci-isleri-asistani/releases/latest)** ve ZIP dosyasının tamamını bir klasöre çıkarın. Windows x64’te **Ogrenci-Isleri-Asistani.exe** dosyasına çift tıklayın. Başlatıcı uygulamayı varsayılan tarayıcınızda açar. Diğer sistemlerde **index.html** dosyasını açabilirsiniz. Hesap, Office kurulumu veya API anahtarı gerekmez.
 
@@ -30,10 +73,11 @@ Bir fakülteden gelen kontenjan tablosu geçen yıla aitse önce güncel tabloyu
 ```text
 Biriminize ait bilgilerin kontrol edilerek 15 Mart tarihine kadar
 Başkanlığımıza bildirilmesi gerekmektedir.
+
     Gereğini bilgilerinize arz ederim.
 ```
 
-Kapanış, metnin hemen altındaki satırda girintili bir paragraf olarak başlar. İmza bu paragrafın altında sağda yer alır.
+Son cümleyle kapanış arasında bir boş satır kalır. Kapanış paragrafı içeriden başlar. İmza sağ altta yer alır.
 
 ### Yazım ve içerik kontrolü
 
@@ -94,4 +138,12 @@ Yazılar ve hesaplamalar tarayıcınızda işlenir. Uygulama e-postalarınıza b
 
 Denetim her hatayı veya kişisel bilgiyi yakalayamaz. Uygulama yazıyı imzalamaz ve göndermez. Muhatabı, dayanağı, kapanışı, ekleri ve imza yetkisini EBYS’ye aktarmadan önce kontrol edin.
 
-[Destek](SUPPORT.md) · [Katkı](CONTRIBUTING.md) · [Güvenlik](SECURITY.md) · [Testler](EVALUATION.md) · [Sürüm notları](CHANGELOG.md) · [Sürüm hazırlama](RELEASING.md) · [MIT](LICENSE)
+### Sık sorulan sorular
+
+**Uygulama açılmıyor.** Tüm dosyaları ZIP’ten aynı klasöre çıkarın. Başlatıcı açılmazsa index.html dosyasına çift tıklayın.
+
+**Word veya TXT düğmesi neden kapalı?** Muhatap, konu ve yazı metnini kontrol edin. Önizlemenin üstünde görünen eksik alanlara tıklayarak köşeli parantezli ifadeleri tamamlayın.
+
+**Excel dosyasını neden indiremiyorum?** En az bir program ekleyin. Bir satırı düzenliyorsanız önce Güncelle veya İptal düğmesine basın.
+
+[Hata bildir / Report an issue](https://github.com/batahan/ogrenci-isleri-asistani/issues/new) · [Katkı ve testler](CONTRIBUTING.md) · [Güvenlik](SECURITY.md) · [Sürüm notları](https://github.com/batahan/ogrenci-isleri-asistani/releases) · [MIT](LICENSE)

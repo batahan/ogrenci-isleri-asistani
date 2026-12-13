@@ -1,13 +1,39 @@
-# Katkıda bulunma / Contributing
+# Katkıda bulunma
 
-1. Bir hata veya geliştirme önerisi için GitHub Issues kullanın. Tekrarlanabilir adımlar ve beklenen sonucu yazın.
-2. Örneklerde hayalî kişi ve kurum bilgileri kullanın.
-3. Şablon ve çeviri değişikliklerinde bağlamı, dili ve varsa resmî kaynağı belirtin.
-4. Değişiklikten sonra node --test core.test.js çalıştırın.
+Bir yazı örneği size doğal gelmiyorsa hangi işlemde, kime yazarken sorun yaşadığınızı anlatın. Önerdiğiniz cümleyi de ekleyin. Gerçek bir öğrenci kaydı, imzalı belge veya kurum içi yazışma paylaşmayın.
 
-For translation changes, preserve the order of interface strings in i18n.js and check the layout in the target language, including RTL when applicable.
-## Yazım ve öneri katkıları
+- Yazım hatası için yanlış ve doğru kullanımı yan yana verin. Kuralın uygulanmaması gereken bir örnek varsa onu da belirtin.
+- Yeni işlem eklerken `core.js` ve `examples.js` dosyalarında aynı sırayı kullanın. Mevcut işlem adlarını değiştirirseniz eski taslakların açıldığını kontrol edin.
+- Çeviri yaparken `i18n.js` içindeki alan sırasını koruyun. Arapça ve Urduca için sağdan sola görünümü de deneyin.
 
-Bir yazım kuralı için hatalı ve doğru iki anonim cümle, beklenen dönüşüm ve varsa istisna ekleyin. Otomatik değişiklik önermeden önce anlamın korunacağını doğrulayın. Yeni işlem türlerini listenin sonuna ekleyin ve aynı konuma bir sentetik örnek yerleştirin. Eski JSON dosyalarının açıldığını doğrulayın.
+## Kontrol
 
-Run node benchmark.js and include the changed rankings in your pull request. See [evaluation](EVALUATION.md) for privacy and measurement guidance.
+Node.js 22 veya üzeri yeterlidir. Proje klasöründe şu komutları çalıştırın.
+
+```sh
+node --test core.test.js
+node benchmark.js
+node verify.js
+```
+
+İlk komut otomatik testleri çalıştırır. İkincisi, 24 örnek isteğin hangi şablonları önerdiğini gösterir. Bu örnekler geliştirme sırasında kullanıldığı için sonuçlar gerçek kullanıcı başarısını ölçmez. Son komut, paket dosyalarını ve başlatıcının kullandığı dosyaları karşılaştırır.
+
+Önizleme, TXT ve Word çıktılarında son cümle ile kapanış arasında bir boş satır olmalı. Kapanışı kaldırdığınızda fazladan bir paragraf kalmamalı. Yarım bir taslağı kaydedip yeniden açın. Kontenjan hesabında 40 ve 41 kişilik iki programı %15 oranla yukarı yuvarladığınızda toplam 13 olmalı.
+
+## Windows paketi
+
+Windows x64 için Rust MSVC ve Visual Studio derleme araçları gerekir. Temiz bir çalışma klasöründe PowerShell ile çalıştırın.
+
+```powershell
+rustc --edition 2021 -O -C debuginfo=0 windows-launcher.rs -o Ogrenci-Isleri-Asistani.exe
+node verify.js --windows
+$files = @(Get-Content SHA256SUMS.txt | ForEach-Object { $_.Substring(66) }) + 'SHA256SUMS.txt'
+Compress-Archive -LiteralPath $files -DestinationPath release.zip
+Get-FileHash release.zip
+```
+
+ZIP’i boş bir klasöre çıkarın ve başlatıcıyı deneyin. Sürüm numarasını, değişiklikleri ve ZIP’in SHA-256 değerini [Releases](https://github.com/batahan/ogrenci-isleri-asistani/releases) sayfasında paylaşın.
+
+## Contributions in English
+
+Please use fictional examples. For a writing correction, show the original sentence, your revision and the intended recipient. Run the three Node.js commands above before opening a pull request. For security concerns, see [SECURITY.md](SECURITY.md).

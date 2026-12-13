@@ -53,7 +53,8 @@ function createDocument(parts) {
   const paragraphs=parts.map(([style,text],index)=>{
     const beforeClosing=parts[index+1]?.[0]==="closing";
     const align={center:"center",right:"right",justify:"both"}[style]||"left";
-    return text.split("\n").map((line,i,lines)=>`<w:p><w:pPr>${beforeClosing&&i===lines.length-1?'<w:keepNext/><w:spacing w:after="0"/>':'<w:spacing w:after="160"/>'}${style==="justify"||style==="closing"?'<w:ind w:firstLine="680"/>':""}<w:jc w:val="${align}"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>${style==="center"?"<w:b/>":""}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escape(line)}</w:t></w:r></w:p>`).join("");
+    const gap=style==="closing"?'<w:p><w:pPr><w:keepNext/><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr></w:r></w:p>':"";
+    return gap+text.split("\n").map((line,i,lines)=>`<w:p><w:pPr>${beforeClosing&&i===lines.length-1?'<w:keepNext/><w:spacing w:after="0"/>':'<w:spacing w:after="160"/>'}${style==="justify"||style==="closing"?'<w:ind w:firstLine="680"/>':""}<w:jc w:val="${align}"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>${style==="center"?"<w:b/>":""}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escape(line)}</w:t></w:r></w:p>`).join("");
   }).join("");
   return officeZip({
     "[Content_Types].xml":'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',

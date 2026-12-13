@@ -39,5 +39,5 @@ aside{max-height:calc(100vh - 30px);overflow:auto;padding-right:5px}
 @media(max-width:880px),print{aside{max-height:none;overflow:visible;padding:0}}
 @media print{.helper,#audit{display:none!important}}
 #matches button{flex:1 1 230px;max-width:410px}#matches small{white-space:normal;overflow-wrap:anywhere}
-#preview .justify:has(+ .closing){margin-bottom:0;break-after:avoid}
+#preview .justify:has(+ .closing){margin-bottom:1.55em;margin-bottom:1lh;break-after:avoid}
 #preview .closing{margin-top:0;text-indent:1.2cm;text-align:left;break-before:avoid;break-inside:avoid}

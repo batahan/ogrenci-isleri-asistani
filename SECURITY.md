@@ -1,5 +1,9 @@
-# Güvenlik bildirimleri / Security reporting
+# Güvenlik bildirimleri
 
-Gerçek öğrenci verilerini, kimlik bilgilerini veya kurumsal belgeyi bir issue ya da pull request içine koymayın. Bir güvenlik sorunu görürseniz, GitHub profilindeki özel iletişim kanalı üzerinden bakımcıya ulaşın. Yeniden üretim için sentetik veri kullanın.
+Güvenlik sorunlarını herkese açık bir konuda ayrıntılarıyla paylaşmayın. GitHub’da **Security → Report a vulnerability** seçeneği görünüyorsa bildiriminizi oradan gönderin. Bu seçenek yoksa [Issues](https://github.com/batahan/ogrenci-isleri-asistani/issues) üzerinden yalnızca özel iletişim kanalı isteyin.
 
-If private reporting is unavailable, open an issue asking how to contact the maintainer. Share no exploitation details or personal data in that issue.
+Örnek dosyalarda hayalî bilgiler kullanın. Öğrenci numarası, kimlik bilgisi, imza veya kurum içi belge eklemeyin.
+
+## Reporting a security issue
+
+Use **Security → Report a vulnerability** if available. Otherwise, open an issue asking for a private contact method. Keep technical details and personal data out of public reports.

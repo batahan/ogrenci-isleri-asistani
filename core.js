@@ -31,7 +31,7 @@ function missing(d){
 }
 function formatDraft(d){
  if(missing(d).length||!closing.includes(d.ending)) throw new TypeError("Eksik alan");
- return parts(d).map(([style,s],i)=>style==="closing"?"\n    "+s:(i?"\n\n":"")+s).join("");
+ return parts(d).map(([style,s])=>style==="closing"?"    "+s:s).join("\n\n");
 }
 function parseFile(raw){
  const d=JSON.parse(raw);
